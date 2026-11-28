@@ -107,8 +107,7 @@ def contrib_svg(d):
     mx = max(1, max(max(wk) for wk in weeks if wk))
     shades = ["#0b130c", "#0e4429", "#006d32", "#26a641", "#39d353"]
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{DEFS}</defs>',
-         f'<style>{CSS}.run{{animation:run 14s linear infinite}}@keyframes run{{from{{transform:translateX(-120px)}}to{{transform:translateX({w+40}px)}}}}'
-         f'.hop{{animation:hop .35s steps(2) infinite}}@keyframes hop{{50%{{transform:translateY(-2px)}}}}{RM}</style>',
+         f'<style>{CSS}.run{{animation:run 40s linear infinite}}@keyframes run{{from{{transform:translateX(-120px)}}to{{transform:translateX({w+40}px)}}}}{RM}</style>',
          f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{BG}" stroke="{G}" stroke-opacity=".45" stroke-width="1.5"/>',
          f'<text class="px" x="{ox}" y="36" font-size="13" fill="{G}">{nice(d.get("contrib_total", 0))} CONTRIBUTIONS · LAST 12 MONTHS</text>',
          f'<text x="{w-ox}" y="36" text-anchor="end" font-family="{MONO}" font-size="13" fill="#6f8676">the rat never clocks out</text>']
@@ -118,7 +117,7 @@ def contrib_svg(d):
             x = ox + i * (cell + gap); y = oy + j * (cell + gap)
             s.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{shades[lvl]}"/>')
     rat = "".join(f'<rect x="{a*3}" y="{b*3}" width="2.6" height="2.6" fill="{"#ffffff" if wt else "#9aa6ad"}"/>' for a, b, wt in RAT)
-    s.append(f'<g class="run"><g class="hop" transform="translate(0,{oy + 7*(cell+gap) + 6})">{rat}</g></g>')
+    s.append(f'<g class="run"><g transform="translate(0,{oy + 7*(cell+gap) + 6})">{rat}</g></g>')
     s.append('</svg>')
     return "".join(s)
 
