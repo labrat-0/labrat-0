@@ -7,7 +7,7 @@
 <rect x="14" y="14" width="196" height="140" rx="10" fill="url(#sh)"/>
 <rect x="14" y="14" width="196" height="140" rx="10" fill="none" stroke="#39d353" stroke-opacity=".35"/>
 <text class="px" x="234" y="40" font-size="9" fill="#39d353" letter-spacing="1">EVALS · BRAINTRUST</text>
-<text x="234" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#e8f5ea">Evals & Traces</text>
+<text x="234" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#e8f5ea">Evals &amp; Traces</text>
 <text x="234" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" fill="#9fb5a5">Proving what agents actually do</text>
 <text x="234" y="120" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" fill="#9fb5a5">instead of trusting them.</text>
 <text x="578" y="150" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#39d353">read →</text>
