@@ -15,7 +15,8 @@ I find the work that eats a team's hours and replace it with agents and workflow
 
 <img src="assets/terminal.svg" alt="ratlabs status: 6 agents, 20+ pipelines, 25+ public Apify tools" width="100%">
 
-## `> experiments, written up`
+<img src="assets/h-experiments.svg" alt="experiments" width="100%">
+
 
 | Build | What it does |
 |---|---|
@@ -25,7 +26,8 @@ I find the work that eats a team's hours and replace it with agents and workflow
 | 📏 [**Evals, Traces and Tool Calls**](https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/) | Proving what agents actually do instead of trusting them |
 | 🐀 [**Building RatLabs OS**](https://mickdonahue.io/blog/2026-07-05-building-ratlabs-os-autonomous-agent-architecture/) | Six agents, 20+ scheduled pipelines, approval gates and cost tracking on two small servers |
 
-## `> in the lab`
+<img src="assets/h-lab.svg" alt="in the lab" width="100%">
+
 
 | Project | |
 |---|---|
@@ -35,18 +37,12 @@ I find the work that eats a team's hours and replace it with agents and workflow
 | [**academic-paper-scraper**](https://github.com/labrat-0/academic-paper-scraper) | Search 226M+ papers from Semantic Scholar and arXiv; agent-ready |
 | [**omarchy-omaglass**](https://github.com/labrat-0/omarchy-omaglass) | Your phone as a live window on the Linux desktop |
 
-## `> toolbox`
+<img src="assets/h-toolbox.svg" alt="toolbox" width="100%">
 
-![Copilot Studio](https://img.shields.io/badge/Copilot_Studio-0b130c?style=flat-square&logo=microsoft&logoColor=39d353)
-![Power Automate](https://img.shields.io/badge/Power_Automate-0b130c?style=flat-square&logo=powerautomate&logoColor=39d353)
-![Azure](https://img.shields.io/badge/Azure_%2B_Foundry-0b130c?style=flat-square&logo=microsoftazure&logoColor=39d353)
-![Microsoft 365](https://img.shields.io/badge/M365_%2B_Entra-0b130c?style=flat-square&logo=microsoft&logoColor=39d353)
-![n8n](https://img.shields.io/badge/n8n-0b130c?style=flat-square&logo=n8n&logoColor=39d353)
-![MCP](https://img.shields.io/badge/MCP-0b130c?style=flat-square&logo=anthropic&logoColor=39d353)
-![Claude Code](https://img.shields.io/badge/Claude_Code-0b130c?style=flat-square&logo=claude&logoColor=39d353)
-![Python](https://img.shields.io/badge/Python-0b130c?style=flat-square&logo=python&logoColor=39d353)
-![Docker](https://img.shields.io/badge/Docker-0b130c?style=flat-square&logo=docker&logoColor=39d353)
-![Linux](https://img.shields.io/badge/Linux-0b130c?style=flat-square&logo=linux&logoColor=39d353)
-![Apify](https://img.shields.io/badge/Apify-0b130c?style=flat-square&logo=apify&logoColor=39d353)
+<img src="assets/toolbox.svg" alt="Copilot Studio, Power Automate, Foundry, Azure, Microsoft 365, Entra ID, n8n, MCP, Claude Code, Python, Docker, Linux, Apify, Braintrust, Qdrant, OpenRouter, GitHub" width="100%">
+
+<img src="assets/h-labrat.svg" alt="the labrat" width="100%">
+
+<img src="assets/labrat.svg" alt="Mick Donahue, labrat, founder of RatLabs" width="100%">
 
 <div align="center"><sub>🐀 unethical science. undeniable results.</sub></div>
