@@ -7,7 +7,7 @@
 [![apify](https://img.shields.io/badge/apify-25%2B_tools-39d353?style=for-the-badge&labelColor=000000&color=0b130c)](https://apify.com/labrat011)
 <a href="https://ratlabs.tech"><img src="assets/loc-badge.svg" alt="Los Angeles, CA · nomad" height="28"></a>
 
-<img src="assets/stats.svg" alt="I find the work that eats a team's hours and replace it with agents people use. 6 agents, 20+ pipelines, 25+ public tools, 700+ users. RAG, vector DBs, model routing, guardrails, evals, MCP, open models." width="100%">
+<img src="assets/stats.svg" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. RAG, vector DBs, model routing, guardrails, evals, MCP, open models." width="100%">
 
 <img src="assets/k-experiments.svg" alt="01 Experiments" width="100%">
 <a href="https://ratlabs.tech/radar/"><img src="assets/m-radar.svg" alt="Rat Radar: can an agent scrape this site?" width="49%"></a> <a href="https://ratlabs.tech/rats/"><img src="assets/m-rats.svg" alt="Rat Facts: a CT-scanned rat in WebGL" width="49%"></a>
