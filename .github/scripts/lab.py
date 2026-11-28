@@ -15,11 +15,12 @@ import base64, datetime as dt, json, math, os, re, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(ROOT, "assets")
-BG, PANEL, BORDER, LINE = "#0a0a0b", "#111111", "#222222", "#1c1c1f"
-FG, MUTED, DIM, FAINT = "#f4f4f5", "#b4b4b8", "#7a7a80", "#5c5c62"
+BG, PANEL, BORDER, LINE = "#1a1b26", "#24283b", "#3b4261", "#292e42"
+FG, MUTED, DIM, FAINT = "#c0caf5", "#a9b1d6", "#7aa2f7", "#7dcfff"
+ACC = ["#9ece6a", "#bb9af7", "#ff9e64", "#7dcfff"]   # Tokyo Night accents
 FONT = base64.b64encode(open(os.path.join(HERE, "jbm.woff2"), "rb").read()).decode()
 CSS = f"@font-face{{font-family:'JBM';src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 800}}text{{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
-DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".9" fill="#ffffff" opacity=".07"/></pattern>'
+DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".9" fill="#7aa2f7" opacity=".10"/></pattern>'
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 RAT = json.load(open(os.path.join(HERE, "rat.json")))
 UA = {"User-Agent": "profile-refresh/1.0"}
@@ -34,8 +35,8 @@ def svg(w, h, body, style=""):
 
 
 def panel(w, h, dots=True):
-    return (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="4" fill="{BG}" stroke="{BORDER}"/>'
-            + (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="4" fill="url(#d)"/>' if dots else ""))
+    return (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>'
+            + (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="url(#d)"/>' if dots else ""))
 
 
 def get(url, data=None, headers=None):
@@ -83,17 +84,17 @@ def stats_svg(d):
     nums = [("24/7", "self-hosted agent fleet"), (nice(d.get("sites", 650)), "sites probed weekly"),
             (nice(d.get("runs", 12000)), "runs on my public tools"), (nice(d.get("contrib_total", 3800)), "contributions / 12 mo")]
     chips = ["ai agents", "rag", "model routing", "evals", "guardrails", "microsoft 365", "identity &amp; security"]
-    b = panel(w, h) + f'<text x="40" y="52" font-size="20" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
+    b = panel(w, h) + f'<text x="40" y="52" font-size="21" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
     b += f'<line x1="40" y1="76" x2="{w-40}" y2="76" stroke="{LINE}"/>'
     for i, (n, l) in enumerate(nums):
         x = 40 + i * 290
-        b += f'<text x="{x}" y="128" font-size="34" font-weight="700" fill="{FG}">{n}</text><text x="{x}" y="154" font-size="14" fill="{DIM}" letter-spacing=".5">{l}</text>'
+        b += f'<text x="{x}" y="130" font-size="36" font-weight="700" fill="{ACC[i]}">{n}</text><text x="{x}" y="158" font-size="16" fill="{MUTED}">{l}</text>'
     x = 40
-    for c in chips:
-        cw = len(c.replace("&amp;", "&")) * 8.6 + 22
-        b += f'<rect x="{x:.0f}.5" y="182.5" width="{cw:.0f}" height="26" rx="3" fill="{PANEL}" stroke="{BORDER}"/><text x="{x+11:.0f}" y="200" font-size="13" fill="#888888">#{c}</text>'
+    for k, c in enumerate(chips):
+        cw = len(c.replace("&amp;", "&")) * 9.0 + 24; col = ACC[k % 4]
+        b += f'<rect x="{x:.0f}" y="180" width="{cw:.0f}" height="30" rx="15" fill="{PANEL}" stroke="{col}" stroke-opacity=".6"/><text x="{x+12:.0f}" y="200" font-size="14" fill="{col}">#{c}</text>'
         x += cw + 8
-    b += f'<circle class="p" cx="{w-196}" cy="196" r="3.5" fill="{FG}"/><text x="{w-184}" y="200" font-size="12" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
+    b += f'<circle class="p" cx="{w-196}" cy="196" r="3.5" fill="#9ece6a"/><text x="{w-184}" y="200" font-size="13" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
     return svg(w, h, b, ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.2}}")
 
 
@@ -103,12 +104,12 @@ def contrib_svg(d):
     cell, gap = 15, 5; ox, oy = 40, 66
     w = ox * 2 + len(weeks) * (cell + gap) - gap; h = oy + 7 * (cell + gap) + 62
     mx = max(1, max(max(wk) for wk in weeks if wk))
-    shades = ["#151517", "#2e2e33", "#5c5c62", "#a1a1a6", "#f4f4f5"]
+    shades = ["#24283b", "#2f3f6b", "#3d59a1", "#7aa2f7", "#c0caf5"]
     T = 40.0; start, end = -120.0, w + 40.0
     style = f".run{{animation:run {T:.0f}s linear infinite}}@keyframes run{{from{{transform:translateX({start:.0f}px)}}to{{transform:translateX({end:.0f}px)}}}}"
     style += f".lit{{opacity:0;animation:lit {T:.0f}s linear infinite}}@keyframes lit{{0%{{opacity:0}}1%{{opacity:.85}}5%{{opacity:0}}100%{{opacity:0}}}}"
-    b = panel(w, h) + (f'<text x="{ox}" y="40" font-size="14" fill="{DIM}" letter-spacing="3">CONTRIBUTIONS / {nice(d.get("contrib_total", 0))} IN 12 MONTHS</text>'
-                       f'<text x="{w-ox}" y="40" text-anchor="end" font-size="13" fill="{FAINT}">the rat never clocks out</text>')
+    b = panel(w, h) + (f'<text x="{ox}" y="40" font-size="16" font-weight="700" fill="{DIM}" letter-spacing="3">CONTRIBUTIONS / {nice(d.get("contrib_total", 0))} IN 12 MONTHS</text>'
+                       f'<text x="{w-ox}" y="40" text-anchor="end" font-size="15" fill="{MUTED}">the rat never clocks out</text>')
     lit = ""
     for i, wk in enumerate(weeks):
         x = ox + i * (cell + gap)
@@ -117,8 +118,8 @@ def contrib_svg(d):
             lvl = 0 if c == 0 else min(4, 1 + int(4 * math.sqrt(c / mx)))
             y = oy + j * (cell + gap)
             b += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{shades[lvl]}"/>'
-            if c: lit += f'<rect class="lit" style="animation-delay:{t:.2f}s" x="{x-1}" y="{y-1}" width="{cell+2}" height="{cell+2}" rx="3" fill="none" stroke="#ffffff" stroke-width="1.6"/>'
-    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#ffffff" if wt else "#8a8a90"}"/>' for a, bb, wt in RAT)
+            if c: lit += f'<rect class="lit" style="animation-delay:{t:.2f}s" x="{x-1}" y="{y-1}" width="{cell+2}" height="{cell+2}" rx="3" fill="none" stroke="#9ece6a" stroke-width="1.8"/>'
+    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#c0caf5" if wt else "#737aa2"}"/>' for a, bb, wt in RAT)
     b += lit + f'<g class="run"><g transform="translate(0,{oy + 7*(cell+gap) + 4})">{rat}</g></g>'
     return svg(w, h, b, style)
 
@@ -126,25 +127,25 @@ def contrib_svg(d):
 def apify_svg(d):
     w, h = 1200, 140
     logo = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(HERE, "apify.svg"), "rb").read()).decode()
-    b = panel(w, h) + (f'<rect x="28.5" y="28.5" width="83" height="83" rx="4" fill="{PANEL}" stroke="#2a2a2e"/><image href="{logo}" x="46" y="46" width="48" height="48"/>'
-        f'<text x="136" y="52" font-size="12" fill="{DIM}" letter-spacing="3">APIFY DEVELOPER</text>'
+    b = panel(w, h) + (f'<rect x="28.5" y="28.5" width="83" height="83" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="46" y="46" width="48" height="48"/>'
+        f'<text x="136" y="52" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">APIFY DEVELOPER</text>'
         f'<text x="136" y="84" font-size="26" font-weight="700" fill="{FG}">labrat011 <tspan fill="{DIM}" font-weight="400" font-size="20">↗</tspan></text>'
-        f'<text x="136" y="110" font-size="14" fill="{MUTED}">scrapers and data tools built for AI agents</text>'
-        f'<text x="600" y="78" font-size="28" font-weight="700" fill="{FG}">{d.get("actors", 19)}</text><text x="600" y="104" font-size="13" fill="{DIM}">public actors</text>'
-        f'<text x="760" y="78" font-size="28" font-weight="700" fill="{FG}">{nice(d.get("runs", 12000))}</text><text x="760" y="104" font-size="13" fill="{DIM}">runs</text>'
-        f'<text x="960" y="78" font-size="26" fill="{FG}">★</text><text x="960" y="104" font-size="13" fill="{DIM}">featured in an official</text><text x="960" y="121" font-size="13" fill="{DIM}">Apify tutorial</text>')
+        f'<text x="136" y="112" font-size="16" fill="{MUTED}">scrapers and data tools built for AI agents</text>'
+        f'<text x="600" y="78" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="600" y="106" font-size="15" fill="{MUTED}">public actors</text>'
+        f'<text x="760" y="78" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="760" y="106" font-size="15" fill="{MUTED}">runs</text>'
+        f'<text x="960" y="78" font-size="28" fill="{ACC[1]}">★</text><text x="960" y="104" font-size="15" fill="{MUTED}">featured in an official</text><text x="960" y="123" font-size="15" fill="{MUTED}">Apify tutorial</text>')
     return svg(w, h, b)
 
 
 def post_svg(p):
     w, h = 1200, 96
     title = p["title"] if len(p["title"]) <= 64 else p["title"][:61].rsplit(" ", 1)[0] + "…"
-    b = panel(w, h, False) + f'<text x="28" y="38" font-size="13" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
+    b = panel(w, h, False) + f'<text x="28" y="38" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
     if p.get("pill"):
-        pw = len(p["pill"]) * 7.2 + 24
-        b += f'<rect x="138.5" y="22.5" width="{pw:.0f}" height="22" rx="11" fill="#0f1a2e" stroke="#2c4a7a"/><text x="150" y="38" font-size="11" fill="#a8c4f0" letter-spacing="1">{esc(p["pill"])}</text>'
+        pw = len(p["pill"]) * 8.0 + 26
+        b += f'<rect x="138.5" y="22.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="150" y="38" font-size="12" fill="#c0caf5" letter-spacing="1">{esc(p["pill"])}</text>'
     arrow = "↗" if p.get("pill") else "→"
-    b += f'<text x="28" y="74" font-size="22" font-weight="600" fill="{FG}">{esc(title)} <tspan fill="{DIM}" font-weight="400">{arrow}</tspan></text>'
+    b += f'<text x="28" y="74" font-size="22" font-weight="600" fill="{FG}">{esc(title)} <tspan fill="{ACC[0]}" font-weight="400">{arrow}</tspan></text>'
     return svg(w, h, b)
 
 
