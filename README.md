@@ -10,7 +10,6 @@
 <img src="assets/stats.svg" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. AI agents, RAG, model routing, evals, guardrails, Microsoft 365, identity and security." width="100%">
 
 <img src="assets/k-work.svg" alt="01 The work" width="100%">
-<img src="assets/career.svg" alt="Career: 2020-2022 Microsoft (contract), cloud support engineering. 2022-now enterprise systems engineer: Microsoft 365, Entra ID, Intune, Defender; built an identity-verify agent and RAG assistants tested with Foundry evals. 2024-now RatLabs: 24/7 agent fleet, client builds, 25+ public tools, 700+ users." width="100%">
 <a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/m-x2.svg" alt="IT identity verification bot" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/"><img src="assets/m-x1.svg" alt="I Built ChatGPT a Backend: client build on n8n" width="49%"></a>
 <a href="https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/"><img src="assets/m-x4.svg" alt="Evals, Traces and Tool Calls" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-07-26-agents-are-confidently-wrong-together/"><img src="assets/m-x3.svg" alt="Agents Are Confidently Wrong, Together" width="49%"></a>
 
