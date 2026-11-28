@@ -22,5 +22,17 @@
   }
  ],
  "updated": "2026-11-28",
- "actors": 19
+ "actors": 19,
+ "verdicts": {
+  "open": 341,
+  "hostile": 124,
+  "guarded": 49,
+  "blocked": 139
+ },
+ "radar_date": "2026-11-22",
+ "now": {
+  "repo": "ratlabs-mesh",
+  "desc": "Turn character art into finished, game-ready 3D\u2026",
+  "date": "2026-11-06"
+ }
 }

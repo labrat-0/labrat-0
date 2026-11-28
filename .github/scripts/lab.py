@@ -55,6 +55,7 @@ def fetch(cache):
     d = dict(cache)
     try:
         s = get("https://ratlabs.tech/radar/api/v1/summary.json"); d["sites"] = int(s["sites_probed"])
+        d["verdicts"] = s.get("verdicts", {}); d["countries"] = len(s.get("by_country", {})); d["radar_date"] = s.get("generated", "")
     except Exception as e: print("radar:", e)
     try:
         items = get("https://api.apify.com/v2/store?username=labrat011&limit=200")["data"]["items"]
@@ -71,6 +72,25 @@ def fetch(cache):
         d["weeks"] = [[x["contributionCount"] for x in w["contributionDays"]] for w in cal["weeks"]]
     except Exception as e: print("github:", e)
     try:
+        q2 = ('{user(login:"labrat-0"){repositories(first:30,privacy:PUBLIC,ownerAffiliations:OWNER,isArchived:false,orderBy:{field:PUSHED_AT,direction:DESC})'
+              '{nodes{name description defaultBranchRef{target{... on Commit{history(first:8){nodes{message committedDate}}}}}}}}}')
+        tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        nodes = get("https://api.github.com/graphql", json.dumps({"query": q2}).encode(),
+                    {"Authorization": f"bearer {tok}", "Content-Type": "application/json"})["data"]["user"]["repositories"]["nodes"]
+        skip = re.compile(r"^(readme|daily lab refresh|docs?[:(]|chore|merge|remove unused|cache-bust)", re.I)
+        best = None
+        for n in nodes:
+            if n["name"] == "labrat-0" or not n.get("description"): continue
+            for c in ((n.get("defaultBranchRef") or {}).get("target") or {}).get("history", {}).get("nodes", []):
+                if skip.search(c["message"].strip()): continue
+                if not best or c["committedDate"] > best[0]: best = (c["committedDate"], n["name"], n["description"])
+                break
+        if best:
+            desc = re.sub(r"[^\x20-\x7E·]", "", best[2]).strip(); desc = re.sub(r"\s{2,}", " ", desc)
+            cut = desc if len(desc) <= 50 else desc[:50].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+            d["now"] = {"repo": best[1], "desc": cut, "date": best[0][:10]}
+    except Exception as e: print("now:", e)
+    try:
         posts = [{"title": p["title"], "date": p["date"], "url": "https://mickdonahue.io/blog/" + p["filename"].removesuffix(".md") + "/"}
                  for p in get("https://mickdonahue.io/blog/index.json") if p.get("filename")]
         d["posts"] = sorted(posts + EXTERNAL, key=lambda p: p["date"], reverse=True)[:3]
@@ -80,7 +100,7 @@ def fetch(cache):
 
 
 def stats_svg(d):
-    w, h = 1200, 236
+    w, h = 1200, 276
     nums = [("24/7", "self-hosted agent fleet"), (nice(d.get("sites", 650)), "sites probed weekly"),
             (nice(d.get("runs", 12000)), "runs on my public tools"), (nice(d.get("contrib_total", 3800)), "contributions / 12 mo")]
     chips = ["ai agents", "rag", "model routing", "evals", "guardrails", "microsoft 365", "identity &amp; security"]
@@ -94,7 +114,11 @@ def stats_svg(d):
         cw = len(c.replace("&amp;", "&")) * 9.0 + 24; col = ACC[k % 4]
         b += f'<rect x="{x:.0f}" y="180" width="{cw:.0f}" height="30" rx="15" fill="{PANEL}" stroke="{col}" stroke-opacity=".6"/><text x="{x+12:.0f}" y="200" font-size="14" fill="{col}">#{c}</text>'
         x += cw + 8
-    b += f'<circle class="p" cx="{w-196}" cy="196" r="3.5" fill="#9ece6a"/><text x="{w-184}" y="200" font-size="13" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
+    nw = d.get("now")
+    if nw:
+        b += f'<line x1="40" y1="228" x2="{w-40}" y2="228" stroke="{LINE}"/><text x="40" y="256" font-size="15" font-weight="700" fill="{ACC[2]}" letter-spacing="2">NOW BUILDING</text>'
+        b += f'<text x="190" y="256" font-size="16" fill="{FG}">{esc(nw["repo"])}<tspan fill="{MUTED}">  ·  {esc(nw["desc"])}</tspan></text>'
+    b += f'<circle class="p" cx="{w-196}" cy="{252 if nw else 196}" r="3.5" fill="#9ece6a"/><text x="{w-184}" y="{256 if nw else 200}" font-size="13" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
     return svg(w, h, b, ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.2}}")
 
 
@@ -125,15 +149,34 @@ def contrib_svg(d):
 
 
 def apify_svg(d):
-    w, h = 1200, 140
+    w, h = 600, 200
     logo = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(HERE, "apify.svg"), "rb").read()).decode()
-    b = panel(w, h) + (f'<rect x="28.5" y="28.5" width="83" height="83" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="46" y="46" width="48" height="48"/>'
-        f'<text x="136" y="52" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">APIFY DEVELOPER</text>'
-        f'<text x="136" y="84" font-size="26" font-weight="700" fill="{FG}">labrat011 <tspan fill="{DIM}" font-weight="400" font-size="20">↗</tspan></text>'
-        f'<text x="136" y="112" font-size="16" fill="{MUTED}">scrapers and data tools built for AI agents</text>'
-        f'<text x="600" y="78" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="600" y="106" font-size="15" fill="{MUTED}">public actors</text>'
-        f'<text x="760" y="78" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="760" y="106" font-size="15" fill="{MUTED}">runs</text>'
-        f'<text x="960" y="78" font-size="28" fill="{ACC[1]}">★</text><text x="960" y="104" font-size="15" fill="{MUTED}">featured in an official</text><text x="960" y="123" font-size="15" fill="{MUTED}">Apify tutorial</text>')
+    b = panel(w, h) + (f'<rect x="28" y="28" width="64" height="64" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="40" y="40" width="40" height="40"/>'
+        f'<text x="112" y="50" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">APIFY DEVELOPER</text>'
+        f'<text x="112" y="84" font-size="26" font-weight="700" fill="{FG}">labrat011 <tspan fill="{ACC[2]}" font-size="20">↗</tspan></text>'
+        f'<text x="28" y="140" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="28" y="166" font-size="15" fill="{MUTED}">public actors</text>'
+        f'<text x="200" y="140" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="200" y="166" font-size="15" fill="{MUTED}">runs</text>'
+        f'<text x="400" y="140" font-size="28" fill="{ACC[1]}">★</text><text x="400" y="166" font-size="15" fill="{MUTED}">official</text><text x="400" y="184" font-size="15" fill="{MUTED}">tutorial feature</text>')
+    return svg(w, h, b)
+
+
+def radar_svg(d):
+    w, h = 600, 200
+    v = d.get("verdicts") or {}; total = sum(v.values()) or 1
+    cols = [("open", ACC[0]), ("guarded", "#e0af68"), ("hostile", ACC[2]), ("blocked", "#f7768e")]
+    b = panel(w, h) + (f'<text x="28" y="50" font-size="14" font-weight="700" fill="{ACC[3]}" letter-spacing="3">RAT RADAR · LIVE</text>'
+        f'<text x="{w-28}" y="50" text-anchor="end" font-size="13" fill="{MUTED}">updated {esc(d.get("radar_date", ""))}</text>'
+        f'<text x="28" y="92" font-size="30" font-weight="700" fill="{FG}">{nice(d.get("sites", 650))} <tspan font-size="18" font-weight="400" fill="{MUTED}">sites · {d.get("countries", 45)} countries</tspan></text>')
+    x = 28; bw = w - 56
+    for k, c in cols:
+        seg = bw * v.get(k, 0) / total
+        if seg > 0: b += f'<rect x="{x:.1f}" y="112" width="{max(seg-2,1):.1f}" height="16" rx="3" fill="{c}"/>'
+        x += seg
+    lx = 28
+    for k, c in cols:
+        b += f'<circle cx="{lx+6}" cy="160" r="6" fill="{c}"/><text x="{lx+18}" y="165" font-size="15" fill="{FG}">{k} <tspan fill="{MUTED}">{v.get(k, 0)}</tspan></text>'
+        lx += 136
+    b += f'<text x="28" y="190" font-size="13" fill="{MUTED}">can an AI agent scrape this site, and how? · API + MCP</text>'
     return svg(w, h, b)
 
 
@@ -157,6 +200,7 @@ def main():
     c = contrib_svg(d)
     if c: open(os.path.join(A, "contrib.svg"), "w").write(c)
     open(os.path.join(A, "apify.svg"), "w").write(apify_svg(d))
+    open(os.path.join(A, "radar.svg"), "w").write(radar_svg(d))
     posts = d.get("posts", [])
     for i, p in enumerate(posts, 1):
         open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p))
@@ -165,7 +209,7 @@ def main():
     block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
     s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
     # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
-    s = re.sub(r'(src="assets/(?:stats|contrib|apify)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
+    s = re.sub(r'(src="assets/(?:stats|contrib|apify|radar)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
     open(rd, "w").write(s)
     json.dump({k: v for k, v in d.items() if k != "weeks"}, open(os.path.join(A, "lab-data.json"), "w"), indent=1)
     print("refreshed", {k: d.get(k) for k in ("sites", "runs", "actors", "contrib_total", "updated")}, [p["title"][:40] for p in posts])
