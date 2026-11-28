@@ -93,7 +93,7 @@ def stats_svg(d):
         cw = len(c.replace("&amp;", "&")) * 8.6 + 22
         b += f'<rect x="{x:.0f}.5" y="182.5" width="{cw:.0f}" height="26" rx="3" fill="{PANEL}" stroke="{BORDER}"/><text x="{x+11:.0f}" y="200" font-size="13" fill="#888888">#{c}</text>'
         x += cw + 8
-    b += f'<circle class="p" cx="{w-150}" cy="196" r="3.5" fill="{FG}"/><text x="{w-138}" y="200" font-size="12" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
+    b += f'<circle class="p" cx="{w-196}" cy="196" r="3.5" fill="{FG}"/><text x="{w-184}" y="200" font-size="12" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
     return svg(w, h, b, ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.2}}")
 
 
