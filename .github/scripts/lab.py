@@ -160,8 +160,11 @@ def main():
     for i, p in enumerate(posts, 1):
         open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p))
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
-    block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
+    ver = dt.datetime.utcnow().strftime("%Y%m%d%H%M")
+    block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
     s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
+    # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
+    s = re.sub(r'(src="assets/(?:stats|contrib|apify)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
     open(rd, "w").write(s)
     json.dump({k: v for k, v in d.items() if k != "weeks"}, open(os.path.join(A, "lab-data.json"), "w"), indent=1)
     print("refreshed", {k: d.get(k) for k in ("sites", "runs", "actors", "contrib_total", "updated")}, [p["title"][:40] for p in posts])
