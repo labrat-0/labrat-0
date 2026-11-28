@@ -4,7 +4,6 @@
 
 [![ratlabs.tech](https://img.shields.io/badge/ratlabs.tech-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjQiIGZpbGw9IiMzOWQzNTMiLz48L3N2Zz4=&labelColor=000000&color=0b130c)](https://ratlabs.tech)
 [![blog](https://img.shields.io/badge/blog-mickdonahue.io-39d353?style=for-the-badge&labelColor=000000&color=0b130c)](https://mickdonahue.io)
-[![apify](https://img.shields.io/badge/apify-25%2B_tools-39d353?style=for-the-badge&labelColor=000000&color=0b130c)](https://apify.com/labrat011)
 [![X](https://img.shields.io/badge/-@shiftmick-0b130c?style=for-the-badge&logo=x&logoColor=39d353&labelColor=000000)](https://x.com/shiftmick)
 <a href="https://ratlabs.tech"><img src="assets/loc-badge.svg" alt="Los Angeles, CA · nomad" height="28"></a>
 
