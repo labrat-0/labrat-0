@@ -160,7 +160,7 @@ def main():
     for i, p in enumerate(posts, 1):
         open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p))
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
-    ver = dt.datetime.utcnow().strftime("%Y%m%d%H%M")
+    ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
     s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
     # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
