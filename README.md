@@ -10,19 +10,22 @@
 <img src="assets/terminal.svg" alt="about: I find the work that eats a team's hours and replace it with agents and workflows people actually use. 6 agents, 20+ pipelines, 25+ public Apify tools." width="100%">
 
 <img src="assets/c-experiments.svg" alt="Chapter 01: Experiments" width="100%">
-<a href="https://ratlabs.tech/radar/"><img src="assets/g-radar.svg" alt="Rat Radar: can an agent scrape this site? Live tool with n8n/Make/Zapier recipes, API and MCP" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/"><img src="assets/g-x1.svg" alt="I Built ChatGPT a Backend" width="49%"></a>
-<a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/g-x2.svg" alt="IT Identity Verification Bot" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-07-26-agents-are-confidently-wrong-together/"><img src="assets/g-x3.svg" alt="Agents Are Confidently Wrong, Together" width="49%"></a>
-<a href="https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/"><img src="assets/g-x4.svg" alt="Evals, Traces and Tool Calls" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-07-05-building-ratlabs-os-autonomous-agent-architecture/"><img src="assets/g-x5.svg" alt="Building RatLabs OS" width="49%"></a>
+<a href="https://ratlabs.tech/radar/"><img src="assets/g-radar.svg" alt="Rat Radar: can an agent scrape this site? Live tool with workflow recipes, API and MCP" width="49%"></a> <a href="https://ratlabs.tech/rats/"><img src="assets/g-rats.svg" alt="Rat Facts: a real CT-scanned rat skeleton in WebGL" width="49%"></a>
+<a href="https://mickdonahue.io/blog/2026-06-28-goblin-ghoul-agent-army/"><img src="assets/g-x5.svg" alt="A $3/day agent army: model routing and OpenRouter guardrails" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-03-23-vector-store-mcp-agent-infrastructure/"><img src="assets/g-vector.svg" alt="Vector memory: Qdrant behind MCP with micropayments" width="49%"></a>
+<a href="https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/"><img src="assets/g-x1.svg" alt="I Built ChatGPT a Backend" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-07-26-agents-are-confidently-wrong-together/"><img src="assets/g-x3.svg" alt="Agents Are Confidently Wrong, Together" width="49%"></a>
+<a href="https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/"><img src="assets/g-x4.svg" alt="Evals, Traces and Tool Calls" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/g-x2.svg" alt="IT identity verification bot" width="49%"></a>
 
 <img src="assets/c-lab.svg" alt="Chapter 02: In the lab" width="100%">
+<a href="https://github.com/labrat-0/rag-pipeline"><img src="assets/l-p0.svg" alt="rag-pipeline" width="100%"></a>
 <a href="https://github.com/labrat-0/ratlabs-mesh"><img src="assets/l-p1.svg" alt="ratlabs-mesh" width="100%"></a>
 <a href="https://github.com/labrat-0/RatVault"><img src="assets/l-p2.svg" alt="RatVault" width="100%"></a>
 <a href="https://vault.ratlabs.tech"><img src="assets/l-p3.svg" alt="RatVault Lite" width="100%"></a>
 <a href="https://github.com/labrat-0/academic-paper-scraper"><img src="assets/l-p4.svg" alt="academic-paper-scraper" width="100%"></a>
-<a href="https://github.com/labrat-0/omarchy-omaglass"><img src="assets/l-p5.svg" alt="omarchy-omaglass" width="100%"></a>
+<a href="https://github.com/labrat-0/tech-stack-detector"><img src="assets/l-p6.svg" alt="tech-stack-detector" width="100%"></a>
+<a href="https://github.com/labrat-0/omaroku"><img src="assets/l-p5.svg" alt="omaroku" width="100%"></a>
 
 <img src="assets/c-toolbox.svg" alt="Chapter 03: The toolbox" width="100%">
-<img src="assets/toolbox.svg" alt="Copilot Studio, Power Automate, Foundry, Azure, Microsoft 365, Entra ID, n8n, MCP, Claude Code, Python, Docker, Linux, Apify, Braintrust, Qdrant, OpenRouter, GitHub" width="100%">
+<img src="assets/toolbox.svg" alt="Qdrant, OpenRouter, Ollama, DeepSeek, Qwen, OpenAI, Claude Code, MCP, n8n, Braintrust, Foundry, Azure, Microsoft 365, Entra ID, Power Automate, Python, Docker, Linux, Apify, GitHub" width="100%">
 
 <img src="assets/c-credits.svg" alt="Chapter 04: End credits" width="100%">
 <a href="https://ratlabs.tech"><img src="assets/credits.svg" alt="Starring Mick Donahue as the labrat" width="100%"></a>
