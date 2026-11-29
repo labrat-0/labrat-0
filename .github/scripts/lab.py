@@ -210,16 +210,48 @@ def radar_svg(d):
     return svg(w, h, b)
 
 
-def post_svg(p):
-    w, h = 1200, 96
-    title = p["title"] if len(p["title"]) <= 64 else p["title"][:61].rsplit(" ", 1)[0] + "…"
-    b = panel(w, h, False) + f'<text x="28" y="38" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
+def thumb_uri(p, w=176, h=99):
+    """Cover image for a post, cropped to w x h (2x), as a data URI. Blog: first image in the post; external: og:image."""
+    try:
+        import io
+        from PIL import Image, ImageOps
+        if "mickdonahue.io" in p["url"]:
+            md = urllib.request.urlopen(urllib.request.Request(p["url"] + "index.md", headers=UA), timeout=30).read().decode("utf-8", "replace")
+            m = re.search(r"!\[[^\]]*\]\(([^)\s]+\.(?:png|jpe?g|webp))", md, re.I)
+            src = m.group(1) if m else None
+            if src and src.startswith("/"): src = "https://mickdonahue.io" + src
+        else:
+            html = urllib.request.urlopen(urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
+            m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', html) or re.search(r'content="([^"]+)"[^>]+property="og:image"', html)
+            src = m.group(1) if m else None
+        if not src: return None
+        raw = urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+        im = ImageOps.fit(Image.open(io.BytesIO(raw)).convert("RGB"), (w * 2, h * 2), Image.LANCZOS, centering=(0.5, 0.4))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=80)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    except Exception as e:
+        print("thumb:", p.get("title", "")[:30], e); return None
+
+
+def post_svg(p, k=0):
+    w, h = 1200, 124; tw, th = 176, 99
+    col = ACC[k % 4]
+    title = p["title"] if len(p["title"]) <= 58 else p["title"][:55].rsplit(" ", 1)[0] + "…"
+    uri = thumb_uri(p)
+    tx = 222 if uri else 28
+    b = panel(w, h) + f'<rect x="12" y="1" width="{w-24}" height="2" rx="1" fill="url(#eg)"/>'
+    if uri:
+        b += (f'<clipPath id="tc"><rect x="14" y="12" width="{tw}" height="{th}" rx="6"/></clipPath>'
+              f'<image href="{uri}" x="14" y="12" width="{tw}" height="{th}" clip-path="url(#tc)" preserveAspectRatio="xMidYMid slice"/>'
+              f'<rect x="14.5" y="12.5" width="{tw-1}" height="{th-1}" rx="6" fill="none" stroke="{BORDER}"/>')
+    b += f'<text x="{tx}" y="48" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
     if p.get("pill"):
         pw = len(p["pill"]) * 8.0 + 26
-        b += f'<rect x="138.5" y="22.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="150" y="38" font-size="12" fill="#f4f4f5" letter-spacing="1">{esc(p["pill"])}</text>'
+        b += f'<rect x="{tx+110}.5" y="32.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="{tx+122}" y="48" font-size="12" fill="#f4f4f5">{esc(p["pill"])}</text>'
     arrow = "↗" if p.get("pill") else "→"
-    b += f'<text x="28" y="74" font-size="22" font-weight="600" fill="{FG}">{esc(title)} <tspan fill="{ACC[0]}" font-weight="400">{arrow}</tspan></text>'
-    return svg(w, h, b)
+    b += f'<text x="{tx}" y="86" font-size="22" font-weight="700" fill="{FG}">{esc(title)} <tspan fill="{col}" font-weight="400">{arrow}</tspan></text>'
+    eg = f'<linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="{col}" stop-opacity="0"/><stop offset=".5" stop-color="{col}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>'
+    return svg(w, h, eg + b)
 
 
 def main():
@@ -234,7 +266,7 @@ def main():
     open(os.path.join(A, "apify-blog.svg"), "w").write(apify_blog_svg())
     posts = d.get("posts", [])
     for i, p in enumerate(posts, 1):
-        open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p))
+        open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p, i - 1))
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
     ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
