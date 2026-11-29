@@ -7,10 +7,10 @@
 [![X](https://img.shields.io/badge/-@shiftmick-141416?style=for-the-badge&logo=x&logoColor=7aa2f7&labelColor=0a0a0b)](https://x.com/shiftmick)
 <a href="https://ratlabs.tech"><img src="assets/loc-badge.svg?v=202611290910" alt="Los Angeles, CA · nomad" height="28"></a>
 
-<a href="https://ratlabs.tech"><img src="assets/stats.svg?v=202611290910" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. AI agents, RAG, model routing, evals, guardrails, Microsoft 365, identity and security." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="assets/stats.svg?v=202611291710" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. AI agents, RAG, model routing, evals, guardrails, Microsoft 365, identity and security." width="100%"></a>
 
-<a href="https://ratlabs.tech/radar/"><img src="assets/radar.svg?v=202611290910" alt="Rat Radar, live: sites probed weekly, countries, verdict breakdown" width="49%"></a> <a href="https://apify.com/labrat011"><img src="assets/apify.svg?v=202611290910" alt="Apify developer labrat011: public actors, runs, official tutorial feature" width="49%"></a>
-<a href="https://blog.apify.com/author/mick/"><img src="assets/apify-blog.svg?v=202611290910" alt="Published on the Apify Blog: How AI agents misread your Apify Actor's input schema, by Mick labrat Donahue" width="100%"></a>
+<a href="https://ratlabs.tech/radar/"><img src="assets/radar.svg?v=202611291710" alt="Rat Radar, live: sites probed weekly, countries, verdict breakdown" width="49%"></a> <a href="https://apify.com/labrat011"><img src="assets/apify.svg?v=202611291710" alt="Apify developer labrat011: public actors, runs, official tutorial feature" width="49%"></a>
+<a href="https://blog.apify.com/author/mick/"><img src="assets/apify-blog.svg?v=202611291710" alt="Published on the Apify Blog: How AI agents misread your Apify Actor's input schema, by Mick labrat Donahue" width="100%"></a>
 
 <a href="https://mickdonahue.io"><img src="assets/k-work.svg?v=202611290910" alt="The work: 8 builds" width="100%"></a>
 <a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/case-1.svg?v=202611290910" alt="IT Verify Bot case file" width="100%"></a>
@@ -22,9 +22,9 @@
 
 <a href="https://mickdonahue.io"><img src="assets/k-latest.svg?v=202611290910" alt="Write-ups: latest" width="100%"></a>
 <!-- LATEST:START -->
-<a href="https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/"><img src="assets/post-1.svg?v=202611290910" alt="Evals, Traces, and Tool Calls: Proving What Your Agents Actually Do" width="100%"></a>
-<a href="https://blog.apify.com/reddit-actor-ai-agent-input-schema/"><img src="assets/post-2.svg?v=202611290910" alt="How AI agents misread your Apify Actor's input schema" width="100%"></a>
-<a href="https://mickdonahue.io/blog/2026-08-29-mission-control-oversight-dashboard/"><img src="assets/post-3.svg?v=202611290910" alt="Mission Control: I Stopped Watching Everything" width="100%"></a>
+<a href="https://mickdonahue.io/blog/2026-10-11-evals-traces-and-tool-calls/"><img src="assets/post-1.svg?v=202611291710" alt="Evals, Traces, and Tool Calls: Proving What Your Agents Actually Do" width="100%"></a>
+<a href="https://blog.apify.com/reddit-actor-ai-agent-input-schema/"><img src="assets/post-2.svg?v=202611291710" alt="How AI agents misread your Apify Actor's input schema" width="100%"></a>
+<a href="https://mickdonahue.io/blog/2026-08-29-mission-control-oversight-dashboard/"><img src="assets/post-3.svg?v=202611291710" alt="Mission Control: I Stopped Watching Everything" width="100%"></a>
 <!-- LATEST:END -->
 
 <a href="https://github.com/labrat-0?tab=repositories"><img src="assets/k-oss.svg?v=202611290910" alt="Open source: 8 repos" width="100%"></a>
@@ -38,7 +38,7 @@
 <a href="https://copilotstudio.microsoft.com" title="Copilot Studio"><img src="assets/tool-copilot-studio.svg?v=202611290910" alt="Copilot Studio" width="11.6%"></a><a href="https://ai.azure.com" title="Foundry"><img src="assets/tool-foundry.svg?v=202611290910" alt="Foundry" width="11.6%"></a><a href="https://azure.microsoft.com" title="Azure"><img src="assets/tool-azure.svg?v=202611290910" alt="Azure" width="11.6%"></a><a href="https://www.microsoft.com/en-us/microsoft-365" title="Microsoft 365"><img src="assets/tool-microsoft-365.svg?v=202611290910" alt="Microsoft 365" width="11.6%"></a><a href="https://www.microsoft.com/en-us/security/business/microsoft-entra" title="Entra ID"><img src="assets/tool-entra-id.svg?v=202611290910" alt="Entra ID" width="11.6%"></a><a href="https://www.microsoft.com/en-us/security/business/microsoft-defender" title="Defender"><img src="assets/tool-defender.svg?v=202611290910" alt="Defender" width="11.6%"></a><a href="https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel" title="Sentinel"><img src="assets/tool-sentinel.svg?v=202611290910" alt="Sentinel" width="11.6%"></a><a href="https://www.microsoft.com/en-us/power-platform/products/power-automate" title="Power Automate"><img src="assets/tool-power-automate.svg?v=202611290910" alt="Power Automate" width="11.6%"></a>
 <a href="https://workspace.google.com" title="Google Workspace"><img src="assets/tool-google-workspace.svg?v=202611290910" alt="Google Workspace" width="11.6%"></a><a href="https://meraki.cisco.com" title="Cisco Meraki"><img src="assets/tool-cisco-meraki.svg?v=202611290910" alt="Cisco Meraki" width="11.6%"></a><a href="https://www.braintrust.dev" title="Braintrust"><img src="assets/tool-braintrust.svg?v=202611290910" alt="Braintrust" width="11.6%"></a><a href="https://www.python.org" title="Python"><img src="assets/tool-python.svg?v=202611290910" alt="Python" width="11.6%"></a><a href="https://www.docker.com" title="Docker"><img src="assets/tool-docker.svg?v=202611290910" alt="Docker" width="11.6%"></a><a href="https://www.kernel.org" title="Linux"><img src="assets/tool-linux.svg?v=202611290910" alt="Linux" width="11.6%"></a><a href="https://apify.com" title="Apify"><img src="assets/tool-apify.svg?v=202611290910" alt="Apify" width="11.6%"></a><a href="https://github.com" title="GitHub"><img src="assets/tool-github.svg?v=202611290910" alt="GitHub" width="11.6%"></a>
 
-<a href="https://github.com/labrat-0?tab=repositories"><img src="assets/contrib.svg?v=202611290910" alt="Contribution graph for the last 12 months, with the pixel rat running across it" width="100%"></a>
+<a href="https://github.com/labrat-0?tab=repositories"><img src="assets/contrib.svg?v=202611291710" alt="Contribution graph for the last 12 months, with the pixel rat running across it" width="100%"></a>
 
 <a href="https://ratlabs.tech"><img src="assets/neofetch.svg?v=202611290910" alt="labrat@ratlabs: OS RatLabs, uptime 24/7 agent fleet, builds agents, RAG, model routing, evals" width="100%"></a>
 
