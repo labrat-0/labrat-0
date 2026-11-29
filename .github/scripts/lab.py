@@ -77,6 +77,9 @@ def fetch(cache):
     try:
         items = get("https://api.apify.com/v2/store?username=labrat011&limit=200")["data"]["items"]
         runs = sum(i.get("stats", {}).get("totalRuns", 0) for i in items)
+        top = sorted(items, key=lambda i: -i.get("stats", {}).get("totalRuns", 0))[:3]
+        names = [re.sub(r"\s*[-:|(].*$", "", i.get("title") or i["name"]).strip() for i in top]
+        d["top_actors"] = [n if len(n) <= 25 else n[:24].rsplit(" ", 1)[0] + "…" for n in names]
         if runs >= d.get("runs", 0): d["runs"] = runs
         d["actors"] = len(items)
     except Exception as e: print("apify:", e)
@@ -175,6 +178,10 @@ def apify_svg(d):
         f'<text x="28" y="150" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="28" y="176" font-size="15" fill="{MUTED}">public actors</text>'
         f'<text x="200" y="150" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="200" y="176" font-size="15" fill="{MUTED}">runs</text>'
         f'<text x="400" y="150" font-size="28" fill="{ACC[1]}">★</text><text x="400" y="176" font-size="15" fill="{MUTED}">official</text><text x="400" y="193" font-size="15" fill="{MUTED}">tutorial feature</text>')
+    b += f'<text x="360" y="44" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="2">TOP ACTORS</text>'
+    b += "".join(f'<circle cx="366" cy="{62+j*22}" r="3" fill="{ACC[j % 4]}"/><text x="378" y="{67+j*22}" font-size="15" fill="{FG}">{esc(t)}</text>' for j, t in enumerate(d.get("top_actors", [])))
+    b += (f'<linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="{ACC[2]}" stop-opacity="0"/><stop offset=".5" stop-color="{ACC[2]}"/>'
+          f'<stop offset="1" stop-color="{ACC[2]}" stop-opacity="0"/></linearGradient><rect x="12" y="1" width="{w-24}" height="2" rx="1" fill="url(#eg)"/>')
     return svg(w, h, b)
 
 
