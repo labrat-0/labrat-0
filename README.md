@@ -2,10 +2,7 @@
 
 <a href="https://ratlabs.tech"><img src="assets/trailer.webp?v=202611290910" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
 
-[![ratlabs.tech](https://img.shields.io/badge/ratlabs.tech-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjQiIGZpbGw9IiM5ZWNlNmEiLz48L3N2Zz4=&labelColor=0a0a0b&color=141416)](https://ratlabs.tech)
-[![blog](https://img.shields.io/badge/blog-mickdonahue.io-141416?style=for-the-badge&labelColor=0a0a0b&color=141416)](https://mickdonahue.io)
-[![X](https://img.shields.io/badge/-@shiftmick-141416?style=for-the-badge&logo=x&logoColor=7aa2f7&labelColor=0a0a0b)](https://x.com/shiftmick)
-<a href="https://ratlabs.tech"><img src="assets/loc-badge.svg?v=202611290910" alt="Los Angeles, CA · nomad" height="28"></a>
+<a href="https://ratlabs.tech"><img src="assets/link-1.svg?v=202611290921" alt="ratlabs.tech, the lab" width="20%"></a><a href="https://mickdonahue.io"><img src="assets/link-2.svg?v=202611290921" alt="mickdonahue.io, blog and write-ups" width="20%"></a><a href="https://x.com/shiftmick"><img src="assets/link-3.svg?v=202611290921" alt="@shiftmick on X" width="20%"></a><a href="https://blog.apify.com/author/mick/"><img src="assets/link-4.svg?v=202611290921" alt="Apify Blog, published author" width="20%"></a><a href="https://ratlabs.tech"><img src="assets/link-5.svg?v=202611290921" alt="Los Angeles, CA, nomad and remote" width="20%"></a>
 
 <a href="https://ratlabs.tech"><img src="assets/stats.svg?v=202611291710" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. AI agents, RAG, model routing, evals, guardrails, Microsoft 365, identity and security." width="100%"></a>
 
