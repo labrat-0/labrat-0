@@ -23,6 +23,22 @@ CSS = f"@font-face{{font-family:'JBM';src:url(data:font/woff2;base64,{FONT}) for
 DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#ffffff" opacity=".16"/></pattern>'
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 RAT = json.load(open(os.path.join(HERE, "rat.json")))
+GLYPHS = json.load(open(os.path.join(HERE, "glyphs.json")))
+
+
+def dots(text, x0, y0, pitch, fill, per=3):
+    """Fine dot-matrix text like ratlabs.tech: each font pixel is a per x per cluster of small dots."""
+    out = []; x = x0; r = pitch * 0.47
+    for ch in text.upper():
+        g = GLYPHS.get(ch, GLYPHS[" "])
+        for ry, row in enumerate(g):
+            for rx, on in enumerate(row):
+                if not on: continue
+                for sy in range(per):
+                    for sx in range(per):
+                        out.append(f'<circle cx="{x + (rx*per+sx+.5)*pitch:.1f}" cy="{y0 + (ry*per+sy+.5)*pitch:.1f}" r="{r:.2f}"/>')
+        x += (len(g[0]) + 1) * per * pitch
+    return f'<g fill="{fill}">{"".join(out)}</g>'
 UA = {"User-Agent": "profile-refresh/1.0"}
 # Posts published elsewhere that should show up in the write-ups list
 EXTERNAL = [{"title": "How AI agents misread your Apify Actor's input schema", "date": "2026-09-30",
@@ -105,11 +121,11 @@ def stats_svg(d):
     nums = [("24/7", "self-hosted agent fleet"), (nice(d.get("sites", 650)), "sites probed weekly"),
             (nice(d.get("runs", 12000)), "runs on my public tools"), (nice(d.get("contrib_total", 3800)), "contributions / 12 mo")]
     chips = ["ai agents", "rag", "model routing", "evals", "guardrails", "microsoft 365", "identity &amp; security"]
-    b = panel(w, h) + f'<text x="40" y="52" font-size="21" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
+    b = panel(w, h) + '<filter id="ng" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + f'<text x="40" y="52" font-size="21" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
     b += f'<line x1="40" y1="76" x2="{w-40}" y2="76" stroke="{LINE}"/>'
     for i, (n, l) in enumerate(nums):
         x = 40 + i * 290
-        b += f'<text x="{x}" y="130" font-size="36" font-weight="700" fill="{ACC[i]}">{n}</text><text x="{x}" y="158" font-size="16" fill="{MUTED}">{l}</text>'
+        b += f'<g filter="url(#ng)">' + dots(n, x, 96, 1.55, ACC[i]) + '</g>' + f'<text x="{x}" y="158" font-size="16" fill="{MUTED}">{l}</text>'
     x = 40
     for k, c in enumerate(chips):
         cw = len(c.replace("&amp;", "&")) * 9.0 + 24; col = ACC[k % 4]
