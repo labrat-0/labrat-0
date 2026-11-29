@@ -190,27 +190,6 @@ def apify_blog_svg():
     return svg(w, h, b)
 
 
-def radar_geojson():
-    """One pin per city: color = most common verdict, size = site count, popup = breakdown."""
-    sites = get("https://ratlabs.tech/radar/data/radar.json")["sites"]
-    verdict = {x["host"]: x["verdict"] for x in get("https://ratlabs.tech/radar/api/v1/index.json")["sites"]}
-    col = {"open": "#9ece6a", "guarded": "#e0af68", "hostile": "#ff9e64", "blocked": "#f7768e"}
-    cities = {}
-    for x in sites:
-        v = verdict.get(x["host"].removeprefix("www."))
-        if not v or x.get("baseLat") is None: continue
-        c = cities.setdefault(x.get("cityName") or x["country"], {"lat": x["baseLat"], "lon": x["baseLon"], "n": 0, "v": {}})
-        c["n"] += 1; c["v"][v] = c["v"].get(v, 0) + 1
-    feats = []
-    for name, c in sorted(cities.items(), key=lambda kv: -kv[1]["n"]):
-        top = max(c["v"], key=c["v"].get)
-        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(c["lon"], 2), round(c["lat"], 2)]},
-                      "properties": {"title": f"{name} · {c['n']} site{'s' if c['n'] != 1 else ''}",
-                                     "description": " · ".join(f"{k} {c['v'][k]}" for k in ("open", "guarded", "hostile", "blocked") if k in c["v"]),
-                                     "marker-color": col[top], "marker-size": "large" if c["n"] >= 15 else ("medium" if c["n"] >= 5 else "small")}})
-    return json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":"))
-
-
 def radar_svg(d):
     w, h = 600, 200
     v = d.get("verdicts") or {}; total = sum(v.values()) or 1
@@ -259,10 +238,6 @@ def main():
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
     ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
-    try:
-        gj = radar_geojson()
-        s = re.sub(r"(<!-- MAP:START -->).*?(<!-- MAP:END -->)", lambda m: m.group(1) + "\n```geojson\n" + gj + "\n```\n" + m.group(2), s, flags=re.S)
-    except Exception as e: print("map:", e)
     s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
     # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
     s = re.sub(r'(src="assets/(?:stats|contrib|apify|radar|apify-blog)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
