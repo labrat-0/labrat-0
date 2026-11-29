@@ -15,8 +15,8 @@ import base64, datetime as dt, json, math, os, re, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(ROOT, "assets")
-BG, PANEL, BORDER, LINE = "#1a1b26", "#24283b", "#3b4261", "#292e42"
-FG, MUTED, DIM, FAINT = "#c0caf5", "#a9b1d6", "#7aa2f7", "#7dcfff"
+BG, PANEL, BORDER, LINE = "#0a0a0b", "#141416", "#2a2a2e", "#1c1c1f"
+FG, MUTED, DIM, FAINT = "#f4f4f5", "#c9c9ce", "#7aa2f7", "#7dcfff"
 ACC = ["#9ece6a", "#bb9af7", "#ff9e64", "#7dcfff"]   # Tokyo Night accents
 FONT = base64.b64encode(open(os.path.join(HERE, "jbm.woff2"), "rb").read()).decode()
 CSS = f"@font-face{{font-family:'JBM';src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 800}}text{{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
@@ -145,7 +145,7 @@ def contrib_svg(d):
     cell, gap = 15, 5; ox, oy = 40, 66
     w = ox * 2 + len(weeks) * (cell + gap) - gap; h = oy + 7 * (cell + gap) + 62
     mx = max(1, max(max(wk) for wk in weeks if wk))
-    shades = ["#24283b", "#2f3f6b", "#3d59a1", "#7aa2f7", "#c0caf5"]
+    shades = ["#141416", "#2f3f6b", "#3d59a1", "#7aa2f7", "#f4f4f5"]
     T = 40.0; start, end = -120.0, w + 40.0
     style = f".run{{animation:run {T:.0f}s linear infinite}}@keyframes run{{from{{transform:translateX({start:.0f}px)}}to{{transform:translateX({end:.0f}px)}}}}"
     style += f".lit{{opacity:0;animation:lit {T:.0f}s linear infinite}}@keyframes lit{{0%{{opacity:0}}1%{{opacity:.85}}5%{{opacity:0}}100%{{opacity:0}}}}"
@@ -160,7 +160,7 @@ def contrib_svg(d):
             y = oy + j * (cell + gap)
             b += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{shades[lvl]}"/>'
             if c: lit += f'<rect class="lit" style="animation-delay:{t:.2f}s" x="{x-1}" y="{y-1}" width="{cell+2}" height="{cell+2}" rx="3" fill="none" stroke="#9ece6a" stroke-width="1.8"/>'
-    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#c0caf5" if wt else "#737aa2"}"/>' for a, bb, wt in RAT)
+    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#f4f4f5" if wt else "#8a8a90"}"/>' for a, bb, wt in RAT)
     b += lit + f'<g class="run"><g transform="translate(0,{oy + 7*(cell+gap) + 4})">{rat}</g></g>'
     return svg(w, h, b, style)
 
@@ -203,7 +203,7 @@ def post_svg(p):
     b = panel(w, h, False) + f'<text x="28" y="38" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
     if p.get("pill"):
         pw = len(p["pill"]) * 8.0 + 26
-        b += f'<rect x="138.5" y="22.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="150" y="38" font-size="12" fill="#c0caf5" letter-spacing="1">{esc(p["pill"])}</text>'
+        b += f'<rect x="138.5" y="22.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="150" y="38" font-size="12" fill="#f4f4f5" letter-spacing="1">{esc(p["pill"])}</text>'
     arrow = "↗" if p.get("pill") else "→"
     b += f'<text x="28" y="74" font-size="22" font-weight="600" fill="{FG}">{esc(title)} <tspan fill="{ACC[0]}" font-weight="400">{arrow}</tspan></text>'
     return svg(w, h, b)
