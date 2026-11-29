@@ -171,9 +171,22 @@ def apify_svg(d):
     b = panel(w, h) + (f'<rect x="28" y="28" width="64" height="64" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="40" y="40" width="40" height="40"/>'
         f'<text x="112" y="50" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">APIFY DEVELOPER</text>'
         f'<text x="112" y="84" font-size="26" font-weight="700" fill="{FG}">labrat011 <tspan fill="{ACC[2]}" font-size="20">↗</tspan></text>'
-        f'<text x="28" y="140" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="28" y="166" font-size="15" fill="{MUTED}">public actors</text>'
-        f'<text x="200" y="140" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="200" y="166" font-size="15" fill="{MUTED}">runs</text>'
-        f'<text x="400" y="140" font-size="28" fill="{ACC[1]}">★</text><text x="400" y="166" font-size="15" fill="{MUTED}">official</text><text x="400" y="184" font-size="15" fill="{MUTED}">tutorial feature</text>')
+        f'<rect x="112" y="96" width="176" height="24" rx="12" fill="#2a1a10" stroke="{ACC[2]}"/><text x="200" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="{ACC[2]}" letter-spacing="1.5">✎ APIFY BLOG AUTHOR</text>'
+        f'<text x="28" y="150" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="28" y="176" font-size="15" fill="{MUTED}">public actors</text>'
+        f'<text x="200" y="150" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="200" y="176" font-size="15" fill="{MUTED}">runs</text>'
+        f'<text x="400" y="150" font-size="28" fill="{ACC[1]}">★</text><text x="400" y="176" font-size="15" fill="{MUTED}">official</text><text x="400" y="193" font-size="15" fill="{MUTED}">tutorial feature</text>')
+    return svg(w, h, b)
+
+
+def apify_blog_svg():
+    w, h = 1200, 128
+    logo = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(HERE, "apify.svg"), "rb").read()).decode()
+    b = panel(w, h) + (f'<rect x="1" y="1" width="6" height="{h-2}" rx="3" fill="{ACC[2]}"/>'
+        f'<rect x="30" y="28" width="72" height="72" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="44" y="42" width="44" height="44"/>'
+        f'<text x="126" y="50" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">PUBLISHED ON THE APIFY BLOG</text>'
+        f'<text x="126" y="82" font-size="23" font-weight="700" fill="{FG}">How AI agents misread your Apify Actor\'s input schema</text>'
+        f'<text x="126" y="108" font-size="15" fill="{MUTED}">by Mick “labrat” Donahue · tracing an agent\'s confidently wrong results back to the schema</text>'
+        f'<text x="{w-30}" y="50" text-anchor="end" font-size="15" fill="{ACC[2]}">author page ↗</text>')
     return svg(w, h, b)
 
 
@@ -218,6 +231,7 @@ def main():
     if c: open(os.path.join(A, "contrib.svg"), "w").write(c)
     open(os.path.join(A, "apify.svg"), "w").write(apify_svg(d))
     open(os.path.join(A, "radar.svg"), "w").write(radar_svg(d))
+    open(os.path.join(A, "apify-blog.svg"), "w").write(apify_blog_svg())
     posts = d.get("posts", [])
     for i, p in enumerate(posts, 1):
         open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p))
@@ -226,7 +240,7 @@ def main():
     block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
     s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
     # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
-    s = re.sub(r'(src="assets/(?:stats|contrib|apify|radar)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
+    s = re.sub(r'(src="assets/(?:stats|contrib|apify|radar|apify-blog)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
     open(rd, "w").write(s)
     json.dump({k: v for k, v in d.items() if k != "weeks"}, open(os.path.join(A, "lab-data.json"), "w"), indent=1)
     print("refreshed", {k: d.get(k) for k in ("sites", "runs", "actors", "contrib_total", "updated")}, [p["title"][:40] for p in posts])
