@@ -13,10 +13,8 @@
 <a href="https://blog.apify.com/author/mick/"><img src="assets/apify-blog.svg?v=202611291710" alt="Published on the Apify Blog: How AI agents misread your Apify Actor's input schema, by Mick labrat Donahue" width="100%"></a>
 
 <a href="https://mickdonahue.io"><img src="assets/k-work.svg?v=202611290910" alt="The work: 8 builds" width="100%"></a>
-<a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/case-1.svg?v=202611290910" alt="IT Verify Bot case file" width="100%"></a>
-<a href="https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/"><img src="assets/case-2.svg?v=202611290910" alt="ChatGPT Backend case file" width="100%"></a>
-<a href="https://mickdonahue.io/blog/2026-07-26-agents-are-confidently-wrong-together/"><img src="assets/case-3.svg?v=202611290910" alt="Confidently Wrong case file" width="100%"></a>
-<a href="https://mickdonahue.io/blog/2026-06-28-goblin-ghoul-agent-army/"><img src="assets/case-4.svg?v=202611290910" alt="$3/Day agent fleet case file" width="100%"></a>
+<a href="https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/"><img src="assets/case-1.svg?v=202611290912" alt="IT Verify Bot case file" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/"><img src="assets/case-2.svg?v=202611290912" alt="ChatGPT Backend case file" width="49%"></a>
+<a href="https://mickdonahue.io/blog/2026-07-26-agents-are-confidently-wrong-together/"><img src="assets/case-3.svg?v=202611290912" alt="Confidently Wrong case file" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-06-28-goblin-ghoul-agent-army/"><img src="assets/case-4.svg?v=202611290912" alt="$3/Day agent fleet case file" width="49%"></a>
 <a href="https://ratlabs.tech/radar/"><img src="assets/m-radar.svg?v=202611290910" alt="Rat Radar: can an agent scrape this site?" width="49%"></a> <a href="https://mickdonahue.io/blog/2026-08-29-mission-control-oversight-dashboard/"><img src="assets/m-mission.svg?v=202611290910" alt="Mission Control" width="49%"></a>
 <a href="https://mickdonahue.io/blog/2026-03-23-vector-store-mcp-agent-infrastructure/"><img src="assets/m-vector.svg?v=202611290910" alt="Vector memory: Qdrant behind MCP" width="49%"></a> <a href="https://ratlabs.tech/rats/"><img src="assets/m-rats.svg?v=202611290910" alt="Rat Facts: a CT-scanned rat in WebGL" width="49%"></a>
 
