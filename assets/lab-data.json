@@ -1,8 +1,8 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12149,
- "contrib_total": 3835,
+ "runs": 12154,
+ "contrib_total": 3836,
  "posts": [
   {
    "title": "Evals, Traces, and Tool Calls: Proving What Your Agents Actually Do",
@@ -21,15 +21,15 @@
    "url": "https://mickdonahue.io/blog/2026-08-29-mission-control-oversight-dashboard/"
   }
  ],
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "actors": 19,
  "verdicts": {
-  "open": 341,
-  "hostile": 124,
+  "open": 336,
+  "hostile": 131,
   "guarded": 49,
-  "blocked": 139
+  "blocked": 137
  },
- "radar_date": "2026-11-22",
+ "radar_date": "2026-11-29",
  "now": {
   "repo": "ratlabs-mesh",
   "desc": "Turn character art into finished, game-ready 3D\u2026",

@@ -20,7 +20,7 @@ FG, MUTED, DIM, FAINT = "#c0caf5", "#a9b1d6", "#7aa2f7", "#7dcfff"
 ACC = ["#9ece6a", "#bb9af7", "#ff9e64", "#7dcfff"]   # Tokyo Night accents
 FONT = base64.b64encode(open(os.path.join(HERE, "jbm.woff2"), "rb").read()).decode()
 CSS = f"@font-face{{font-family:'JBM';src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 800}}text{{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
-DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".9" fill="#7aa2f7" opacity=".10"/></pattern>'
+DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#ffffff" opacity=".16"/></pattern>'
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 RAT = json.load(open(os.path.join(HERE, "rat.json")))
 UA = {"User-Agent": "profile-refresh/1.0"}
@@ -35,6 +35,7 @@ def svg(w, h, body, style=""):
 
 
 def panel(w, h, dots=True):
+    dots = True
     return (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>'
             + (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="url(#d)"/>' if dots else ""))
 
