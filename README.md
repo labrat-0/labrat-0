@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ratlabs.tech"><img src="assets/trailer.webp?v=202611290839" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="assets/trailer.webp?v=202611290855" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
 
 [![ratlabs.tech](https://img.shields.io/badge/ratlabs.tech-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjQiIGZpbGw9IiM5ZWNlNmEiLz48L3N2Zz4=&labelColor=0a0a0b&color=141416)](https://ratlabs.tech)
 [![blog](https://img.shields.io/badge/blog-mickdonahue.io-141416?style=for-the-badge&labelColor=0a0a0b&color=141416)](https://mickdonahue.io)
