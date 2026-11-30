@@ -4,6 +4,9 @@
 
 <a href="https://ratlabs.tech"><img src="assets/link-1.svg?v=202611290921" alt="ratlabs.tech, the lab" width="20%"></a><a href="https://mickdonahue.io"><img src="assets/link-2.svg?v=202611290921" alt="mickdonahue.io, blog and write-ups" width="20%"></a><a href="https://x.com/shiftmick"><img src="assets/link-3.svg?v=202611290921" alt="@shiftmick on X" width="20%"></a><a href="https://blog.apify.com/author/mick/"><img src="assets/link-4.svg?v=202611290921" alt="Apify Blog, published author" width="20%"></a><a href="https://ratlabs.tech"><img src="assets/link-5.svg?v=202611290921" alt="Los Angeles, CA, nomad and remote" width="20%"></a>
 
+<a href="https://github.com/labrat-0/wiki-engine"><img src="assets/feature-card.svg?v=202611291852" alt="Featured build: Wiki Engine. Drop in documents, any agent builds a clean, linked wiki" width="100%"></a>
+<a href="https://mickdonahue.io/blog/2026-11-29-wiki-engine/"><img src="assets/feature-writeup.svg?v=202611291852" alt="Read the write-up: I Built a Wiki That Writes Itself" width="50%"></a><a href="https://github.com/labrat-0/wiki-engine"><img src="assets/feature-repo.svg?v=202611291852" alt="Get it on GitHub: labrat-0/wiki-engine" width="50%"></a>
+
 <a href="https://ratlabs.tech"><img src="assets/stats.svg?v=202611300245" alt="I find the work that eats a team's hours and replace it with agents people use. a 24/7 self-hosted agent fleet, 20+ pipelines, 25+ public tools, 700+ users. AI agents, RAG, model routing, evals, guardrails, Microsoft 365, identity and security." width="100%"></a>
 
 <a href="https://ratlabs.tech/radar/"><img src="assets/radar.svg?v=202611300245" alt="Rat Radar, live: sites probed weekly, countries, verdict breakdown" width="49%"></a> <a href="https://apify.com/labrat011"><img src="assets/apify.svg?v=202611300245" alt="Apify developer labrat011: public actors, runs, official tutorial feature" width="49%"></a>
