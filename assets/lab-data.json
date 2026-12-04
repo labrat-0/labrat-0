@@ -1,7 +1,7 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12246,
+ "runs": 12264,
  "contrib_total": 3825,
  "posts": [
   {
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "actors": 19,
  "verdicts": {
   "open": 336,
