@@ -1,8 +1,8 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12264,
- "contrib_total": 3825,
+ "runs": 12288,
+ "contrib_total": 3860,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "actors": 19,
  "verdicts": {
   "open": 336,
@@ -31,9 +31,9 @@
  },
  "radar_date": "2026-11-29",
  "now": {
-  "repo": "wiki-engine",
-  "desc": "Drop in documents, any agent builds and maintains\u2026",
-  "date": "2026-11-30"
+  "repo": "omarchy-dot-matrice",
+  "desc": "Live dot-grid wallpaper for the Dot Matrice\u2026",
+  "date": "2026-12-05"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",
