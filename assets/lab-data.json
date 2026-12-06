@@ -1,8 +1,8 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12288,
- "contrib_total": 3860,
+ "runs": 12298,
+ "contrib_total": 3903,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -21,19 +21,19 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "actors": 19,
  "verdicts": {
   "open": 336,
-  "hostile": 131,
-  "guarded": 49,
-  "blocked": 137
+  "hostile": 134,
+  "blocked": 137,
+  "guarded": 46
  },
- "radar_date": "2026-11-29",
+ "radar_date": "2026-12-06",
  "now": {
-  "repo": "omarchy-dot-matrice",
-  "desc": "Live dot-grid wallpaper for the Dot Matrice\u2026",
-  "date": "2026-12-05"
+  "repo": "omarchy-omafade",
+  "desc": "Window transparency from the Omarchy bar, with a\u2026",
+  "date": "2026-12-06"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",
