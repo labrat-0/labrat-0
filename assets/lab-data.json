@@ -1,8 +1,8 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12329,
- "contrib_total": 3982,
+ "runs": 12344,
+ "contrib_total": 3983,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "actors": 19,
  "verdicts": {
   "open": 336,
