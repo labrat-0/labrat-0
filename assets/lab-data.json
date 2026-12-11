@@ -1,7 +1,7 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12344,
+ "runs": 12359,
  "contrib_total": 3983,
  "posts": [
   {
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "actors": 19,
  "verdicts": {
   "open": 336,
@@ -31,9 +31,9 @@
  },
  "radar_date": "2026-12-06",
  "now": {
-  "repo": "omarchy-dot-matrice-theme",
-  "desc": "Dot Matrice: a monochrome Omarchy theme of\u2026",
-  "date": "2026-12-08"
+  "repo": "omarchy-dot-matrice",
+  "desc": "Live dot-grid wallpaper for the Dot Matrice\u2026",
+  "date": "2026-12-10"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",
