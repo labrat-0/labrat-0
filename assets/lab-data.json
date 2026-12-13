@@ -1,7 +1,7 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12380,
+ "runs": 12393,
  "contrib_total": 3984,
  "posts": [
   {
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "actors": 19,
  "verdicts": {
   "open": 336,
@@ -31,9 +31,9 @@
  },
  "radar_date": "2026-12-06",
  "now": {
-  "repo": "omarchy-dot-matrice",
-  "desc": "Live dot-grid wallpaper for the Dot Matrice\u2026",
-  "date": "2026-12-10"
+  "repo": "wiki-engine",
+  "desc": "Drop in documents, any agent builds and maintains\u2026",
+  "date": "2026-12-13"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",
