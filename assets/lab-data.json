@@ -1,7 +1,7 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12393,
+ "runs": 12404,
  "contrib_total": 3984,
  "posts": [
   {
@@ -21,15 +21,15 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "actors": 19,
  "verdicts": {
-  "open": 336,
-  "hostile": 134,
-  "blocked": 137,
-  "guarded": 46
+  "open": 337,
+  "hostile": 129,
+  "blocked": 143,
+  "guarded": 44
  },
- "radar_date": "2026-12-06",
+ "radar_date": "2026-12-13",
  "now": {
   "repo": "wiki-engine",
   "desc": "Drop in documents, any agent builds and maintains\u2026",
