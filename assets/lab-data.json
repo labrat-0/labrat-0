@@ -1,8 +1,8 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12558,
- "contrib_total": 4000,
+ "runs": 12575,
+ "contrib_total": 4008,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "actors": 19,
  "verdicts": {
   "open": 338,
@@ -33,7 +33,7 @@
  "now": {
   "repo": "mod-cast-store",
   "desc": "Plugin store for MOD//CAST: .rat TV layouts and\u2026",
-  "date": "2026-12-22"
+  "date": "2026-12-23"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",
