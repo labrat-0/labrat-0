@@ -1,16 +1,16 @@
 """Daily refresh for the profile README, in the mickdonahue.io blog style.
 
 Writes, from public data only:
-  assets/stats.svg      pitch, live numbers, skill chips
+  assets/live.svg       one panel: pitch, live numbers, skill chips, Rat Radar card, Apify card
   assets/contrib.svg    contribution grid; the pixel rat walks under it and lights up each column
-  assets/apify.svg      Apify developer card
-  assets/post-1..3.svg  the three newest write-ups (blog + external, e.g. the Apify Blog)
-and rewrites the README block between <!-- LATEST:START --> and <!-- LATEST:END -->.
+and rewrites the README text between <!-- LATEST:START --> and <!-- LATEST:END --> (the three newest
+write-ups, blog + external) plus the live panel's alt text, so the numbers survive a failed image.
 
 Only big, true numbers are shown (rounded down: 653 -> 650+). If a source fails, the last
 good value in assets/lab-data.json is kept, so the page never shows a zero.
 """
 import base64, datetime as dt, json, math, os, re, urllib.request
+from panels import compose
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -185,18 +185,6 @@ def apify_svg(d):
     return svg(w, h, b)
 
 
-def apify_blog_svg():
-    w, h = 1200, 128
-    logo = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(HERE, "apify.svg"), "rb").read()).decode()
-    b = panel(w, h) + (f'<rect x="1" y="1" width="6" height="{h-2}" rx="3" fill="{ACC[2]}"/>'
-        f'<rect x="30" y="28" width="72" height="72" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="44" y="42" width="44" height="44"/>'
-        f'<text x="126" y="50" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">PUBLISHED ON THE APIFY BLOG</text>'
-        f'<text x="126" y="82" font-size="23" font-weight="700" fill="{FG}">How AI agents misread your Apify Actor\'s input schema</text>'
-        f'<text x="126" y="108" font-size="15" fill="{MUTED}">by Mick “labrat” Donahue · tracing an agent\'s confidently wrong results back to the schema</text>'
-        f'<text x="{w-30}" y="50" text-anchor="end" font-size="15" fill="{ACC[2]}">author page ↗</text>')
-    return svg(w, h, b)
-
-
 def radar_svg(d):
     w, h = 600, 200
     v = d.get("verdicts") or {}; total = sum(v.values()) or 1
@@ -217,69 +205,37 @@ def radar_svg(d):
     return svg(w, h, b)
 
 
-def thumb_uri(p, w=176, h=99):
-    """Cover image for a post, cropped to w x h (2x), as a data URI. Blog: first image in the post; external: og:image."""
-    try:
-        import io
-        from PIL import Image, ImageOps
-        if "mickdonahue.io" in p["url"]:
-            md = urllib.request.urlopen(urllib.request.Request(p["url"] + "index.md", headers=UA), timeout=30).read().decode("utf-8", "replace")
-            m = re.search(r"!\[[^\]]*\]\(([^)\s]+\.(?:png|jpe?g|webp))", md, re.I)
-            src = m.group(1) if m else None
-            if src and src.startswith("/"): src = "https://mickdonahue.io" + src
-        else:
-            html = urllib.request.urlopen(urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
-            m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', html) or re.search(r'content="([^"]+)"[^>]+property="og:image"', html)
-            src = m.group(1) if m else None
-        if not src: return None
-        raw = urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
-        im = ImageOps.fit(Image.open(io.BytesIO(raw)).convert("RGB"), (w * 2, h * 2), Image.LANCZOS, centering=(0.5, 0.4))
-        buf = io.BytesIO(); im.save(buf, "JPEG", quality=80)
-        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-    except Exception as e:
-        print("thumb:", p.get("title", "")[:30], e); return None
+def live_svg(d):
+    return compose([(stats_svg(d), 0, 0, 1200, 276), (radar_svg(d), 0, 288, 594, 198), (apify_svg(d), 606, 288, 594, 198)], 1200, 486)
 
 
-def post_svg(p, k=0):
-    w, h = 1200, 124; tw, th = 176, 99
-    col = ACC[k % 4]
-    title = p["title"] if len(p["title"]) <= 58 else p["title"][:55].rsplit(" ", 1)[0] + "…"
-    uri = thumb_uri(p)
-    tx = 222 if uri else 28
-    b = panel(w, h) + f'<rect x="12" y="1" width="{w-24}" height="2" rx="1" fill="url(#eg)"/>'
-    if uri:
-        b += (f'<clipPath id="tc"><rect x="14" y="12" width="{tw}" height="{th}" rx="6"/></clipPath>'
-              f'<image href="{uri}" x="14" y="12" width="{tw}" height="{th}" clip-path="url(#tc)" preserveAspectRatio="xMidYMid slice"/>'
-              f'<rect x="14.5" y="12.5" width="{tw-1}" height="{th-1}" rx="6" fill="none" stroke="{BORDER}"/>')
-    b += f'<text x="{tx}" y="48" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="1">{esc(p["date"])}</text>'
-    if p.get("pill"):
-        pw = len(p["pill"]) * 8.0 + 26
-        b += f'<rect x="{tx+110}.5" y="32.5" width="{pw:.0f}" height="22" rx="11" fill="#1f2a4a" stroke="#7aa2f7"/><text x="{tx+122}" y="48" font-size="12" fill="#f4f4f5">{esc(p["pill"])}</text>'
-    arrow = "↗" if p.get("pill") else "→"
-    b += f'<text x="{tx}" y="86" font-size="22" font-weight="700" fill="{FG}">{esc(title)} <tspan fill="{col}" font-weight="400">{arrow}</tspan></text>'
-    eg = f'<linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="{col}" stop-opacity="0"/><stop offset=".5" stop-color="{col}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>'
-    return svg(w, h, eg + b)
+def live_alt(d):
+    return (f"I find the work that eats a team's hours and replace it with agents people use. 24/7 self-hosted agent fleet. "
+            f"{nice(d.get('sites', 650))} sites probed weekly by Rat Radar. {d.get('actors', 19)} public Apify actors, "
+            f"{nice(d.get('runs', 12000))} runs. {nice(d.get('contrib_total', 3800))} contributions in 12 months.")
+
+
+def post_line(p):
+    title = re.sub(r"([\\\[\]*_`<])", r"\\\1", p["title"])
+    return f'- [**{title}**]({p["url"]}) · {p["date"]}' + (" · published on the Apify Blog" if "blog.apify.com" in p["url"] else "")
 
 
 def main():
     try: cache = json.load(open(os.path.join(A, "lab-data.json")))
     except Exception: cache = {}
     d = fetch(cache)
-    open(os.path.join(A, "stats.svg"), "w").write(stats_svg(d))
+    open(os.path.join(A, "live.svg"), "w").write(live_svg(d))
     c = contrib_svg(d)
     if c: open(os.path.join(A, "contrib.svg"), "w").write(c)
-    open(os.path.join(A, "apify.svg"), "w").write(apify_svg(d))
-    open(os.path.join(A, "radar.svg"), "w").write(radar_svg(d))
-    open(os.path.join(A, "apify-blog.svg"), "w").write(apify_blog_svg())
     posts = d.get("posts", [])
-    for i, p in enumerate(posts, 1):
-        open(os.path.join(A, f"post-{i}.svg"), "w").write(post_svg(p, i - 1))
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
     ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
-    block = "\n".join(f'<a href="{p["url"]}"><img src="assets/post-{i}.svg?v={ver}" alt="{esc(p["title"])}" width="100%"></a>' for i, p in enumerate(posts, 1))
-    s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
+    if posts:
+        block = "\n".join(map(post_line, posts))
+        s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
+    s = re.sub(r'(src="assets/live\.svg[^"]*" alt=")[^"]*', lambda m: m.group(1) + esc(live_alt(d)), s)
     # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
-    s = re.sub(r'(src="assets/(?:stats|contrib|apify|radar|apify-blog)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
+    s = re.sub(r'(src="assets/(?:live|contrib)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
     open(rd, "w").write(s)
     json.dump({k: v for k, v in d.items() if k != "weeks"}, open(os.path.join(A, "lab-data.json"), "w"), indent=1)
     print("refreshed", {k: d.get(k) for k in ("sites", "runs", "actors", "contrib_total", "updated")}, [p["title"][:40] for p in posts])
