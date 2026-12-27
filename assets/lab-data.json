@@ -1,8 +1,8 @@
 {
- "sites": 653,
+ "sites": 652,
  "countries": 45,
- "runs": 12807,
- "contrib_total": 4008,
+ "runs": 12821,
+ "contrib_total": 5059,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -24,16 +24,16 @@
  "updated": "2026-12-27",
  "actors": 19,
  "verdicts": {
-  "open": 338,
-  "hostile": 129,
-  "blocked": 142,
-  "guarded": 44
+  "open": 339,
+  "hostile": 124,
+  "blocked": 146,
+  "guarded": 43
  },
- "radar_date": "2026-12-20",
+ "radar_date": "2026-12-27",
  "now": {
-  "repo": "mod-cast-store",
-  "desc": "Workspaces and widgets for MOD//CAST, the phone\u2026",
-  "date": "2026-12-24"
+  "repo": "git-map",
+  "desc": "See any GitHub repo as a map instead of a wall of\u2026",
+  "date": "2026-12-27"
  },
  "top_actors": [
   "LinkedIn Jobs Scraper",

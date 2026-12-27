@@ -30,7 +30,7 @@ Los Angeles, CA · nomad and remote
 
 ## Live from the lab
 
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@bb7f2b707631c0e691dbcb524839105fa246f68b/assets/live.svg" alt="I find the work that eats a team's hours and replace it with agents people use. 24/7 self-hosted agent fleet. 650+ sites probed weekly by Rat Radar. 19 public Apify actors, 12,000+ runs. 4,000+ contributions in 12 months." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@bb7f2b707631c0e691dbcb524839105fa246f68b/assets/live.svg" alt="I find the work that eats a team's hours and replace it with agents people use. 24/7 self-hosted agent fleet. 650+ sites probed weekly by Rat Radar. 19 public Apify actors, 12,000+ runs. 5,000+ contributions in 12 months." width="100%"></a>
 
 [**Rat Radar**](https://ratlabs.tech/radar/) · [**labrat011 on Apify**](https://apify.com/labrat011)
 
