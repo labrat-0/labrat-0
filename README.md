@@ -9,6 +9,12 @@ Los Angeles, CA · nomad and remote
 
 [**Get it on GitHub**](https://github.com/labrat-0/wiki-engine) · free, MIT  |  Read the write-up: [**I Built a Wiki That Writes Itself**](https://mickdonahue.io/blog/2026-11-29-wiki-engine/)
 
+## On the bench: MOD//CAST
+
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/mod-cast.jpg?v=1" alt="MOD//CAST: a TV screen with a clock, tasks, focus timer and calendar over a carved Roman portrait, a music player with waves of dots, and the phone remote that runs them" width="100%"></a>
+
+**Your phone. The big screen. Your layout.** Share the app to your TV, run it from the phone, and ask an AI to build the screen you want. No MOD//CAST app on the TV. In testing · [**See the store**](https://github.com/labrat-0/mod-cast-store)
+
 ## The work
 
 <a href="https://mickdonahue.io"><img src="assets/work.svg?v=202612262200" alt="Four case files: IT Verify Bot, ChatGPT Backend, Confidently Wrong, and the $3/Day Agent Fleet." width="100%"></a>
