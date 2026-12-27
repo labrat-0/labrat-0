@@ -1,7 +1,7 @@
 {
  "sites": 653,
  "countries": 45,
- "runs": 12804,
+ "runs": 12807,
  "contrib_total": 4008,
  "posts": [
   {
@@ -32,7 +32,7 @@
  "radar_date": "2026-12-20",
  "now": {
   "repo": "mod-cast-store",
-  "desc": "Plugin store for MOD//CAST: .rat TV layouts and\u2026",
+  "desc": "Workspaces and widgets for MOD//CAST, the phone\u2026",
   "date": "2026-12-24"
  },
  "top_actors": [

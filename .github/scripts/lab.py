@@ -1,4 +1,4 @@
-"""Daily refresh for the profile README, in the mickdonahue.io blog style.
+"""Daily refresh for the profile README, in the .darkroom carved silver style.
 
 Writes, from public data only:
   assets/live.svg       one panel: pitch, live numbers, skill chips, Rat Radar card, Apify card
@@ -15,12 +15,16 @@ from panels import compose
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(ROOT, "assets")
-BG, PANEL, BORDER, LINE = "#0a0a0b", "#141416", "#2a2a2e", "#1c1c1f"
-FG, MUTED, DIM, FAINT = "#f4f4f5", "#c9c9ce", "#7aa2f7", "#7dcfff"
-ACC = ["#9ece6a", "#bb9af7", "#ff9e64", "#7dcfff"]   # Tokyo Night accents
+# Carved silver (.darkroom): black, bone and steel. Color only where it means something.
+BG, PANEL, BORDER, LINE = "#06080b", "#0c0f14", "#39424f", "#1b222d"
+FG, MUTED, DIM = "#edf3fb", "#c9d2de", "#8a95a6"
+UP, WARN, HOT, DOWN = "#7ad48a", "#e0b35a", "#ff9a5a", "#ff6b5a"
+CUT = 13      # corner cut; shows as about 9 px at the README's width
 FONT = base64.b64encode(open(os.path.join(HERE, "jbm.woff2"), "rb").read()).decode()
 CSS = f"@font-face{{font-family:'JBM';src:url(data:font/woff2;base64,{FONT}) format('woff2');font-weight:100 800}}text{{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}"
-DOTS = '<pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#ffffff" opacity=".16"/></pattern>'
+DOTS = ('<pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r=".8" fill="#e0f0ff" opacity=".09"/></pattern>'
+        '<linearGradient id="pg" x2="0" y2="1"><stop offset="0" stop-color="#1c222d"/><stop offset=".55" stop-color="#11151c"/><stop offset="1" stop-color="#0b0e13"/></linearGradient>'
+        '<linearGradient id="sv" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#c9d2de"/><stop offset=".52" stop-color="#8a95a6"/><stop offset="1" stop-color="#edf3fb"/></linearGradient>')
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 RAT = json.load(open(os.path.join(HERE, "rat.json")))
 GLYPHS = json.load(open(os.path.join(HERE, "glyphs.json")))
@@ -50,10 +54,21 @@ def svg(w, h, body, style=""):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{DOTS}</defs><style>{CSS}{style}{RM}</style>{body}</svg>'
 
 
-def panel(w, h, dots=True):
-    dots = True
-    return (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>'
-            + (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="url(#d)"/>' if dots else ""))
+def cut(x, y, w, h, c=CUT):
+    return f"M{x+c} {y}H{x+w-c}L{x+w} {y+c}V{y+h-c}L{x+w-c} {y+h}H{x+c}L{x} {y+h-c}V{y+c}Z"
+
+
+def panel(w, h):
+    """Steel plate: cut corners, silver edge, a lit top edge and a fine dot grid."""
+    return (f'<path d="{cut(1, 1, w-2, h-2)}" fill="url(#pg)" stroke="{BORDER}" stroke-width="1.5"/>'
+            f'<path d="{cut(1, 1, w-2, h-2)}" fill="url(#d)"/>'
+            f'<path d="M{CUT+2} 3H{w-CUT-2}" stroke="#e0f0ff" stroke-opacity=".28" stroke-width="1.5"/>')
+
+
+def chip(x, y, label, size=14, h=30):
+    cw = len(label.replace("&amp;", "&")) * size * .62 + 24
+    return cw, (f'<path d="{cut(x, y, cw, h, 6)}" fill="{PANEL}" stroke="{BORDER}"/>'
+                f'<text x="{x+12:.0f}" y="{y+h/2+size*.35:.1f}" font-size="{size}" fill="{MUTED}">{label}</text>')
 
 
 def get(url, data=None, headers=None):
@@ -124,21 +139,19 @@ def stats_svg(d):
     nums = [("24/7", "self-hosted agent fleet"), (nice(d.get("sites", 650)), "sites probed weekly"),
             (nice(d.get("runs", 12000)), "runs on my public tools"), (nice(d.get("contrib_total", 3800)), "contributions / 12 mo")]
     chips = ["ai agents", "rag", "model routing", "evals", "guardrails", "microsoft 365", "identity &amp; security"]
-    b = panel(w, h) + '<filter id="ng" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + f'<text x="40" y="52" font-size="21" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
+    b = panel(w, h) + f'<text x="40" y="52" font-size="21" fill="{FG}">I find the work that eats a team\'s hours and replace it with agents people use.</text>'
     b += f'<line x1="40" y1="76" x2="{w-40}" y2="76" stroke="{LINE}"/>'
     for i, (n, l) in enumerate(nums):
         x = 40 + i * 290
-        b += f'<g filter="url(#ng)">' + dots(n, x, 96, 1.55, ACC[i]) + '</g>' + f'<text x="{x}" y="158" font-size="16" fill="{MUTED}">{l}</text>'
+        b += dots(n, x, 96, 1.55, FG) + f'<text x="{x}" y="158" font-size="16" fill="{MUTED}">{l}</text>'
     x = 40
-    for k, c in enumerate(chips):
-        cw = len(c.replace("&amp;", "&")) * 9.0 + 24; col = ACC[k % 4]
-        b += f'<rect x="{x:.0f}" y="180" width="{cw:.0f}" height="30" rx="15" fill="{PANEL}" stroke="{col}" stroke-opacity=".6"/><text x="{x+12:.0f}" y="200" font-size="14" fill="{col}">#{c}</text>'
-        x += cw + 8
+    for c in chips:
+        cw, s = chip(x, 180, c); b += s; x += cw + 8
     nw = d.get("now")
     if nw:
-        b += f'<line x1="40" y1="228" x2="{w-40}" y2="228" stroke="{LINE}"/><text x="40" y="256" font-size="15" font-weight="700" fill="{ACC[2]}" letter-spacing="2">NOW BUILDING</text>'
+        b += f'<line x1="40" y1="228" x2="{w-40}" y2="228" stroke="{LINE}"/><text x="40" y="256" font-size="15" font-weight="700" fill="{DIM}" letter-spacing="2">NOW BUILDING</text>'
         b += f'<text x="190" y="256" font-size="16" fill="{FG}">{esc(nw["repo"])}<tspan fill="{MUTED}">  ·  {esc(nw["desc"])}</tspan></text>'
-    b += f'<circle class="p" cx="{w-196}" cy="{252 if nw else 196}" r="3.5" fill="#9ece6a"/><text x="{w-184}" y="{256 if nw else 200}" font-size="13" fill="{FAINT}" letter-spacing="1">LIVE · {d["updated"]}</text>'
+    b += f'<circle class="p" cx="{w-196}" cy="{252 if nw else 196}" r="3.5" fill="{UP}"/><text x="{w-184}" y="{256 if nw else 200}" font-size="13" fill="{DIM}" letter-spacing="1">LIVE · {d["updated"]}</text>'
     return svg(w, h, b, ".p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.2}}")
 
 
@@ -148,7 +161,7 @@ def contrib_svg(d):
     cell, gap = 15, 5; ox, oy = 40, 66
     w = ox * 2 + len(weeks) * (cell + gap) - gap; h = oy + 7 * (cell + gap) + 62
     mx = max(1, max(max(wk) for wk in weeks if wk))
-    shades = ["#141416", "#2f3f6b", "#3d59a1", "#7aa2f7", "#f4f4f5"]
+    shades = ["#12161d", "#39424f", "#6b7686", "#a9b4c3", "#f4f8ff"]
     T = 40.0; start, end = -120.0, w + 40.0
     style = f".run{{animation:run {T:.0f}s linear infinite}}@keyframes run{{from{{transform:translateX({start:.0f}px)}}to{{transform:translateX({end:.0f}px)}}}}"
     style += f".lit{{opacity:0;animation:lit {T:.0f}s linear infinite}}@keyframes lit{{0%{{opacity:0}}1%{{opacity:.85}}5%{{opacity:0}}100%{{opacity:0}}}}"
@@ -161,9 +174,9 @@ def contrib_svg(d):
         for j, c in enumerate(wk):
             lvl = 0 if c == 0 else min(4, 1 + int(4 * math.sqrt(c / mx)))
             y = oy + j * (cell + gap)
-            b += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{shades[lvl]}"/>'
-            if c: lit += f'<rect class="lit" style="animation-delay:{t:.2f}s" x="{x-1}" y="{y-1}" width="{cell+2}" height="{cell+2}" rx="3" fill="none" stroke="#9ece6a" stroke-width="1.8"/>'
-    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#f4f4f5" if wt else "#8a8a90"}"/>' for a, bb, wt in RAT)
+            b += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{shades[lvl]}"/>'
+            if c: lit += f'<rect class="lit" style="animation-delay:{t:.2f}s" x="{x-1}" y="{y-1}" width="{cell+2}" height="{cell+2}" fill="none" stroke="#edf3fb" stroke-width="1.8"/>'
+    rat = "".join(f'<rect x="{a*3}" y="{bb*3}" width="2.6" height="2.6" fill="{"#f4f8ff" if wt else "#8a95a6"}"/>' for a, bb, wt in RAT)
     b += lit + f'<g class="run"><g transform="translate(0,{oy + 7*(cell+gap) + 4})">{rat}</g></g>'
     return svg(w, h, b, style)
 
@@ -171,37 +184,36 @@ def contrib_svg(d):
 def apify_svg(d):
     w, h = 600, 200
     logo = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(HERE, "apify.svg"), "rb").read()).decode()
-    b = panel(w, h) + (f'<rect x="28" y="28" width="64" height="64" rx="10" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="40" y="40" width="40" height="40"/>'
-        f'<text x="112" y="50" font-size="14" font-weight="700" fill="{ACC[2]}" letter-spacing="3">APIFY DEVELOPER</text>'
-        f'<text x="112" y="84" font-size="26" font-weight="700" fill="{FG}">labrat011 <tspan fill="{ACC[2]}" font-size="20">↗</tspan></text>'
-        f'<rect x="112" y="96" width="176" height="24" rx="12" fill="#2a1a10" stroke="{ACC[2]}"/><text x="200" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="{ACC[2]}" letter-spacing="1.5">✎ APIFY BLOG AUTHOR</text>'
-        f'<text x="28" y="150" font-size="30" font-weight="700" fill="{ACC[0]}">{d.get("actors", 19)}</text><text x="28" y="176" font-size="15" fill="{MUTED}">public actors</text>'
-        f'<text x="200" y="150" font-size="30" font-weight="700" fill="{ACC[2]}">{nice(d.get("runs", 12000))}</text><text x="200" y="176" font-size="15" fill="{MUTED}">runs</text>'
-        f'<text x="400" y="150" font-size="28" fill="{ACC[1]}">★</text><text x="400" y="176" font-size="15" fill="{MUTED}">official</text><text x="400" y="193" font-size="15" fill="{MUTED}">tutorial feature</text>')
-    b += f'<text x="360" y="44" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="2">TOP ACTORS</text>'
-    b += "".join(f'<circle cx="366" cy="{62+j*22}" r="3" fill="{ACC[j % 4]}"/><text x="378" y="{67+j*22}" font-size="15" fill="{FG}">{esc(t)}</text>' for j, t in enumerate(d.get("top_actors", [])))
-    b += (f'<linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="{ACC[2]}" stop-opacity="0"/><stop offset=".5" stop-color="{ACC[2]}"/>'
-          f'<stop offset="1" stop-color="{ACC[2]}" stop-opacity="0"/></linearGradient><rect x="12" y="1" width="{w-24}" height="2" rx="1" fill="url(#eg)"/>')
+    b = '<filter id="gy"><feColorMatrix type="saturate" values="0"/></filter>' + panel(w, h)
+    b += (f'<path d="{cut(28, 28, 64, 64, 8)}" fill="{PANEL}" stroke="{BORDER}"/><image href="{logo}" x="40" y="40" width="40" height="40" filter="url(#gy)"/>'
+        f'<text x="112" y="44" font-size="13" font-weight="700" fill="{DIM}" letter-spacing="2">APIFY DEVELOPER</text>'
+        f'<text x="112" y="76" font-size="26" font-weight="700" fill="{FG}">labrat011</text>'
+        f'<text x="112" y="98" font-size="14" fill="{MUTED}">Apify Blog author</text>'
+        f'<text x="28" y="150" font-size="30" font-weight="700" fill="{FG}">{d.get("actors", 19)}</text><text x="28" y="176" font-size="15" fill="{MUTED}">public actors</text>'
+        f'<text x="190" y="150" font-size="30" font-weight="700" fill="{FG}">{nice(d.get("runs", 12000))}</text><text x="190" y="176" font-size="15" fill="{MUTED}">runs</text>'
+        f'<text x="360" y="150" font-size="26" fill="{FG}">★</text><text x="360" y="176" font-size="14" fill="{MUTED}">official tutorial feature</text>')
+    b += f'<text x="360" y="44" font-size="13" font-weight="700" fill="{DIM}" letter-spacing="2">TOP ACTORS</text>'
+    b += "".join(f'<text x="360" y="{67+j*22}" font-size="14" fill="{FG}">{esc(t)}</text>' for j, t in enumerate(d.get("top_actors", [])))
     return svg(w, h, b)
 
 
 def radar_svg(d):
     w, h = 600, 200
     v = d.get("verdicts") or {}; total = sum(v.values()) or 1
-    cols = [("open", ACC[0]), ("guarded", "#e0af68"), ("hostile", ACC[2]), ("blocked", "#f7768e")]
-    b = panel(w, h) + (f'<text x="28" y="50" font-size="14" font-weight="700" fill="{ACC[3]}" letter-spacing="3">RAT RADAR · LIVE</text>'
-        f'<text x="{w-28}" y="50" text-anchor="end" font-size="13" fill="{MUTED}">updated {esc(d.get("radar_date", ""))}</text>'
-        f'<text x="28" y="92" font-size="30" font-weight="700" fill="{FG}">{nice(d.get("sites", 650))} <tspan font-size="18" font-weight="400" fill="{MUTED}">sites · {d.get("countries", 45)} countries</tspan></text>')
+    cols = [("open", UP), ("guarded", WARN), ("hostile", HOT), ("blocked", DOWN)]
+    b = panel(w, h) + (f'<text x="28" y="44" font-size="13" font-weight="700" fill="{DIM}" letter-spacing="2">RAT RADAR · LIVE</text>'
+        f'<text x="{w-28}" y="44" text-anchor="end" font-size="13" fill="{DIM}">updated {esc(d.get("radar_date", ""))}</text>'
+        f'<text x="28" y="88" font-size="30" font-weight="700" fill="{FG}">{nice(d.get("sites", 650))} <tspan font-size="18" font-weight="400" fill="{MUTED}">sites · {d.get("countries", 45)} countries</tspan></text>')
     x = 28; bw = w - 56
     for k, c in cols:
         seg = bw * v.get(k, 0) / total
-        if seg > 0: b += f'<rect x="{x:.1f}" y="112" width="{max(seg-2,1):.1f}" height="16" rx="3" fill="{c}"/>'
+        if seg > 0: b += f'<rect x="{x:.1f}" y="108" width="{max(seg-3,1):.1f}" height="14" fill="{c}"/>'
         x += seg
     lx = 28
     for k, c in cols:
-        b += f'<circle cx="{lx+6}" cy="160" r="6" fill="{c}"/><text x="{lx+18}" y="165" font-size="15" fill="{FG}">{k} <tspan fill="{MUTED}">{v.get(k, 0)}</tspan></text>'
+        b += f'<rect x="{lx}" y="143" width="10" height="10" fill="{c}"/><text x="{lx+18}" y="153" font-size="15" fill="{FG}">{k} <tspan fill="{MUTED}">{v.get(k, 0)}</tspan></text>'
         lx += 136
-    b += f'<text x="28" y="190" font-size="13" fill="{MUTED}">can an AI agent scrape this site, and how? · API + MCP</text>'
+    b += f'<text x="28" y="181" font-size="13" fill="{MUTED}">can an AI agent scrape this site, and how? · API + MCP</text>'
     return svg(w, h, b)
 
 

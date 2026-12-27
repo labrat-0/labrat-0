@@ -1,4 +1,4 @@
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@7d6c4b5445662f8bf8209fd2b12d7b8bccf926dd/assets/hero.webp" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@7d6c4b5445662f8bf8209fd2b12d7b8bccf926dd/assets/hero.svg" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
 
 <p align="center">
 <a href="https://ratlabs.tech"><b>ratlabs.tech</b></a> · <a href="https://mickdonahue.io"><b>mickdonahue.io</b></a> · <a href="https://x.com/shiftmick"><b>@shiftmick</b></a> · <a href="https://blog.apify.com/author/mick/"><b>Apify Blog</b></a><br>
