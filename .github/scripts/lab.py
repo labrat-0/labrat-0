@@ -229,13 +229,10 @@ def main():
     if c: open(os.path.join(A, "contrib.svg"), "w").write(c)
     posts = d.get("posts", [])
     rd = os.path.join(ROOT, "README.md"); s = open(rd).read()
-    ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     if posts:
         block = "\n".join(map(post_line, posts))
         s = re.sub(r"(<!-- LATEST:START -->).*?(<!-- LATEST:END -->)", lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
-    s = re.sub(r'(src="assets/live\.svg[^"]*" alt=")[^"]*', lambda m: m.group(1) + esc(live_alt(d)), s)
-    # bump the cache tag on the live images so GitHub's image proxy fetches the fresh files
-    s = re.sub(r'(src="assets/(?:live|contrib)\.svg)\?v=[0-9a-z]+"', lambda m: f'{m.group(1)}?v={ver}"', s)
+    s = re.sub(r'(src="[^"]*assets/live\.svg[^"]*" alt=")[^"]*', lambda m: m.group(1) + esc(live_alt(d)), s)
     open(rd, "w").write(s)
     json.dump({k: v for k, v in d.items() if k != "weeks"}, open(os.path.join(A, "lab-data.json"), "w"), indent=1)
     print("refreshed", {k: d.get(k) for k in ("sites", "runs", "actors", "contrib_total", "updated")}, [p["title"][:40] for p in posts])
