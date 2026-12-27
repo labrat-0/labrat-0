@@ -1,23 +1,23 @@
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/hero.svg" alt="Mick Donahue, AI automation builder, with the RatLabs crest. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/hero.svg" alt="Mick Donahue, AI automation builder, with the RatLabs crest. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
 
 <p align="center">
 <a href="https://ratlabs.tech"><b>ratlabs.tech</b></a> · <a href="https://mickdonahue.io"><b>mickdonahue.io</b></a> · <a href="https://x.com/shiftmick"><b>@shiftmick</b></a> · <a href="https://blog.apify.com/author/mick/"><b>Apify Blog</b></a><br>
 Los Angeles, CA · nomad and remote
 </p>
 
-<a href="https://github.com/labrat-0/wiki-engine"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/wiki-card.svg" alt="Featured build: Wiki Engine. Drop in documents. Any agent builds a clean, linked wiki." width="100%"></a>
+<a href="https://github.com/labrat-0/wiki-engine"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/wiki-card.svg" alt="Featured build: Wiki Engine. Drop in documents. Any agent builds a clean, linked wiki." width="100%"></a>
 
 [**Get it on GitHub**](https://github.com/labrat-0/wiki-engine) · free, MIT  |  Read the write-up: [**I Built a Wiki That Writes Itself**](https://mickdonahue.io/blog/2026-11-29-wiki-engine/)
 
 ## On the bench: MOD//CAST
 
-<a href="https://ratlabs.tech/mod-cast-store/"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/mod-cast.jpg" alt="MOD//CAST: a TV screen with a clock, tasks, focus timer and calendar over a carved Roman portrait, a music player with waves of dots, and the phone remote that runs them" width="100%"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/mod-cast.jpg" alt="MOD//CAST: a TV screen with a clock, tasks, focus timer and calendar over a carved Roman portrait, a music player with waves of dots, and the phone remote that runs them" width="100%"></a>
 
 **Your phone. The big screen. Your layout.** A lab experiment I am building in the open: put news, radio, video and YouTube on the TV, and ask an AI agent for a workspace you add and remove on the fly. Nothing to install yet · [**Look around the store**](https://github.com/labrat-0/mod-cast-store)
 
 ## The work
 
-<a href="https://mickdonahue.io"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/work.svg" alt="Four case files: IT Verify Bot, ChatGPT Backend, Confidently Wrong, and the $3/Day Agent Fleet." width="100%"></a>
+<a href="https://mickdonahue.io"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/work.svg" alt="Four case files: IT Verify Bot, ChatGPT Backend, Confidently Wrong, and the $3/Day Agent Fleet." width="100%"></a>
 
 - [**IT Verify Bot**](https://mickdonahue.io/blog/2026-06-20-copilot-studio-identity-verify-bot/) · Every check logged. No new vendor.
 - [**ChatGPT Backend**](https://mickdonahue.io/blog/2026-08-07-private-sales-brain-for-a-customer-who-never-touches-a-server/) · One voice question. Zero new apps to learn.
@@ -30,7 +30,7 @@ Los Angeles, CA · nomad and remote
 
 ## Live from the lab
 
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/live.svg" alt="I find the work that eats a team's hours and replace it with agents people use. 24/7 self-hosted agent fleet. 650+ sites probed weekly by Rat Radar. 19 public Apify actors, 12,000+ runs. 4,000+ contributions in 12 months." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/live.svg" alt="I find the work that eats a team's hours and replace it with agents people use. 24/7 self-hosted agent fleet. 650+ sites probed weekly by Rat Radar. 19 public Apify actors, 12,000+ runs. 4,000+ contributions in 12 months." width="100%"></a>
 
 [**Rat Radar**](https://ratlabs.tech/radar/) · [**labrat011 on Apify**](https://apify.com/labrat011)
 
@@ -56,7 +56,7 @@ Los Angeles, CA · nomad and remote
 
 ## Toolbox
 
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/tools.svg" alt="36 tools, work and lab. The full list is in the fold-out below." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/tools.svg" alt="36 tools, work and lab. The full list is in the fold-out below." width="100%"></a>
 
 <details>
 <summary>All 36 tools, with links</summary>
@@ -68,8 +68,8 @@ Los Angeles, CA · nomad and remote
 
 ## Contributions
 
-<a href="https://github.com/labrat-0?tab=repositories"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/contrib.svg" alt="Contribution graph for the last 12 months, with the pixel rat running across it" width="100%"></a>
+<a href="https://github.com/labrat-0?tab=repositories"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/contrib.svg" alt="Contribution graph for the last 12 months, with the pixel rat running across it" width="100%"></a>
 
 Exit through the gift shop: [**shop.ratlabs.tech**](https://shop.ratlabs.tech)
 
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/endcard.svg" alt="Mick Donahue. A brown rat and a rat skeleton, drawn in carved white lines. Thanks for stopping by the lab." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@98bc4a00938cdcb3db09bc5ab16d2b1da6e10e2b/assets/endcard.svg" alt="Mick Donahue. A brown rat and a rat skeleton, drawn in carved white lines. Thanks for stopping by the lab." width="100%"></a>
