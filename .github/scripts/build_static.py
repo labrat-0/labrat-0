@@ -7,6 +7,9 @@ from lab import A, HERE, BG, BORDER, DIM, FG, GLYPHS, LINE, MUTED, chip, cut, pa
 from panels import compose
 
 
+SCREEN = 'style="mix-blend-mode:screen"'      # drops the art's black background
+
+
 def art(name, x, y, w, h, extra=""):
     data = base64.b64encode(open(os.path.join(HERE, "art", name), "rb").read()).decode()
     return f'<image href="data:image/png;base64,{data}" x="{x}" y="{y}" width="{w}" height="{h}" {extra}/>'
@@ -48,7 +51,8 @@ def hero():
     w, h = 1200, 480
     aw = round(h * 1018 / 860); x = w - aw
     b = fade("fa", x, aw, .3) + f'<g mask="url(#fa)">{art("antinous.png", x, 0, aw, h)}</g>'
-    b += label(48, 62, "RATLABS") + matrix("MICK", 48, 100, 10.8, "a", True) + matrix("DONAHUE", 48, 194, 10.8, "b", True)
+    ch = 162; cw = round(ch * 280 / 330)
+    b += art("crest.png", 504, 22, cw, ch, SCREEN) + label(48, 62, "RATLABS") + matrix("MICK", 48, 100, 10.8, "a", True) + matrix("DONAHUE", 48, 194, 10.8, "b", True)
     b += f'<text x="48" y="332" font-size="29" fill="{FG}">AI automation builder</text><path d="M48 356H640" stroke="{BORDER}"/>'
     b += f'<text x="48" y="388" font-size="18" fill="{MUTED}">Unethical science. Undeniable results.</text>'
     b += f'<text x="48" y="418" font-size="18" fill="{MUTED}">agents · RAG · model routing · guardrails · evals</text>'
@@ -94,11 +98,13 @@ def tools():
 
 
 def endcard():
-    w, h = 1200, 240
-    aw = round(h * 900 / 370); x = w - aw
-    b = fade("fa", x, aw, .22) + f'<g mask="url(#fa)">{art("rat.png", x, 0, aw, h)}</g>'
-    b += matrix("MICK DONAHUE", 40, 52, 5.4, "a", True)
-    b += f'<text x="40" y="132" font-size="20" fill="{FG}">Thanks for stopping by the lab.</text><text x="40" y="164" font-size="15" fill="{MUTED}">ratlabs.tech · mickdonahue.io · @shiftmick</text>' + label(40, 200, "FIN.")
+    w, h = 1200, 440
+    sh = 418; sw = round(sh * 695 / 619); rw = 590; rh = round(rw * 212 / 729)
+    b = (f'<pattern id="hl" width="14" height="6" patternUnits="userSpaceOnUse"><path d="M1 2l7 1" stroke="#8a95a6" stroke-opacity=".22"/></pattern>' + fade("fa", 0, w, .75)
+         + f'<rect width="{w}" height="{h}" fill="url(#hl)" mask="url(#fa)"/>'
+         + art("skeleton.png", w - sw - 40, h - sh, sw, sh, SCREEN) + art("site-rat.png", 40, h - rh - 34, rw, rh, SCREEN))
+    b += matrix("MICK DONAHUE", 40, 44, 5.4, "a", True)
+    b += f'<text x="40" y="122" font-size="20" fill="{FG}">Thanks for stopping by the lab.</text><text x="40" y="152" font-size="15" fill="{MUTED}">ratlabs.tech · mickdonahue.io · @shiftmick</text>'
     return svg(w, h, frame(w, h, b), ".glint{animation:gl 10s ease-in-out infinite}@keyframes gl{0%,60%{transform:translateX(0)}100%{transform:translateX(900px)}}")
 
 

@@ -1,4 +1,4 @@
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/hero.svg" alt="Mick Donahue, AI automation builder. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/hero.svg" alt="Mick Donahue, AI automation builder, with the RatLabs crest. RATLABS: unethical science, undeniable results. Agents, RAG, model routing, guardrails, evals." width="100%"></a>
 
 <p align="center">
 <a href="https://ratlabs.tech"><b>ratlabs.tech</b></a> · <a href="https://mickdonahue.io"><b>mickdonahue.io</b></a> · <a href="https://x.com/shiftmick"><b>@shiftmick</b></a> · <a href="https://blog.apify.com/author/mick/"><b>Apify Blog</b></a><br>
@@ -72,4 +72,4 @@ Los Angeles, CA · nomad and remote
 
 Exit through the gift shop: [**shop.ratlabs.tech**](https://shop.ratlabs.tech)
 
-<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/endcard.svg" alt="Mick Donahue. Thanks for stopping by the lab." width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/labrat-0@d0fe64f147c5453091364d5b5bb40df36749431d/assets/endcard.svg" alt="Mick Donahue. A brown rat and a rat skeleton, drawn in carved white lines. Thanks for stopping by the lab." width="100%"></a>
