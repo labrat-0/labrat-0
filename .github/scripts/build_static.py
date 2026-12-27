@@ -49,8 +49,8 @@ def label(x, y, t, size=13, fill=DIM):
 
 def hero():
     w, h = 1200, 480
-    aw = round(h * 1018 / 860); x = w - aw
-    b = fade("fa", x, aw, .3) + f'<g mask="url(#fa)">{art("antinous.png", x, 0, aw, h)}</g>'
+    aw = round(h * 1160 / 980); x = w - aw
+    b = fade("fa", x, aw, .3) + f'<g mask="url(#fa)">{art("marcus-melt.png", x, 0, aw, h)}</g>'
     ch = 162; cw = round(ch * 280 / 330)
     b += art("crest.png", 504, 22, cw, ch, SCREEN) + label(48, 62, "RATLABS") + matrix("MICK", 48, 100, 10.8, "a", True) + matrix("DONAHUE", 48, 194, 10.8, "b", True)
     b += f'<text x="48" y="332" font-size="29" fill="{FG}">AI automation builder</text><path d="M48 356H640" stroke="{BORDER}"/>'
