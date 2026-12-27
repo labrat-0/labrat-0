@@ -11,9 +11,9 @@ Los Angeles, CA · nomad and remote
 
 ## On the bench: MOD//CAST
 
-<a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/mod-cast.jpg?v=1" alt="MOD//CAST: a TV screen with a clock, tasks, focus timer and calendar over a carved Roman portrait, a music player with waves of dots, and the phone remote that runs them" width="100%"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/mod-cast.jpg?v=2" alt="MOD//CAST: a TV screen with a clock, tasks, focus timer and calendar over a carved Roman portrait, a music player with waves of dots, and the phone remote that runs them" width="100%"></a>
 
-**Your phone. The big screen. Your layout.** Share the app to your TV, run it from the phone, and ask an AI to build the screen you want. No MOD//CAST app on the TV. In testing · [**See the store**](https://github.com/labrat-0/mod-cast-store)
+**Your phone. The big screen. Your layout.** A lab experiment I am building in the open: put news, radio, video and YouTube on the TV, and ask an AI agent for a workspace you add and remove on the fly. Nothing to install yet · [**Look around the store**](https://github.com/labrat-0/mod-cast-store)
 
 ## The work
 
