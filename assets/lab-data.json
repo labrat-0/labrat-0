@@ -1,8 +1,8 @@
 {
  "sites": 652,
  "countries": 45,
- "runs": 12821,
- "contrib_total": 5059,
+ "runs": 12933,
+ "contrib_total": 5051,
  "posts": [
   {
    "title": "I Built a Wiki That Writes Itself",
@@ -21,7 +21,7 @@
    "pill": "PUBLISHED ON THE APIFY BLOG"
   }
  ],
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "actors": 19,
  "verdicts": {
   "open": 339,
@@ -31,8 +31,8 @@
  },
  "radar_date": "2026-12-27",
  "now": {
-  "repo": "git-map",
-  "desc": "See any GitHub repo as a map instead of a wall of\u2026",
+  "repo": "mod-cast-store",
+  "desc": "Workspaces and widgets for MOD//CAST, the phone\u2026",
   "date": "2026-12-27"
  },
  "top_actors": [
